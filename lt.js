@@ -24,10 +24,11 @@
     function makeHanger() { if (hanger) R.release(hanger); var b = hangerBox; hanger = C.quad(b[0], b[1], b[2], b[3], 7); R.attach(hanger, hTex); R.upload(hanger); sec.classList.add('ghanger'); }
     function init() {
       tex = R.texture(img); setup();
-      var hi = new Image(); hi.onload = function () { hTex = R.texture(hi); makeHanger(); wake(); }; hi.src = svg.getAttribute('src');
+      var hi = new Image(); hi.onload = function () { hImg = hi; hTex = R.texture(hi); makeHanger(); wake(); }; hi.src = svg.getAttribute('src');
       sec.classList.add('gl');
       /* if the cloth never gets drawn (WebGL lost, or blocked inside an embedded frame), show the photograph instead of an empty stage */
-      cv.addEventListener('webglcontextlost', fail);
+      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); fail(); });
+      cv.addEventListener('webglcontextrestored', revive);
       setTimeout(function () { var r = sec.getBoundingClientRect(); if (!drew && r.top < innerHeight && r.bottom > 0) fail(); }, 3000);
       window.addEventListener('resize', deb(setup, 250));
       var st = stEl = sec.querySelector('.lth-stage'); statsEl = document.querySelector('.lti + .stats') || document.querySelector('.stats');
@@ -61,7 +62,16 @@
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
       go();
     }
-    var drew = false;
+    var drew = false, hImg = null;
+    /* the browser can take the graphics context away (too many open tabs with 3D, the computer sleeping); when it gives it back, rebuild and hang the trousers again */
+    function revive() {
+      try {
+        R = C.Renderer(cv); tex = R.texture(img); hTex = hImg ? R.texture(hImg) : null; hanger = null;
+        if (cl) { cl.bp = cl.bn = cl.bu = cl.bi = cl.be = null; }
+        setup(); cl.alpha = 0;
+        sec.classList.remove('nogl'); sec.classList.add('gl'); visible = true; drew = false; wake();
+      } catch (e) { console.error(e); }
+    }
     function fail() { if (sec.classList.contains('nogl')) return; sec.classList.remove('gl', 'ghanger'); sec.classList.add('nogl'); visible = false; running = false; }
     function release() { if (grab >= 0) { grab = -1; patch = []; sec.classList.remove('grab'); } }
     var hinted = false; function hint() { if (!hinted) { hinted = true; var h = document.getElementById('lthHint'); if (h) h.classList.add('done'); } }
@@ -285,6 +295,10 @@
   (function scraps() {
     var bin = document.getElementById('ltaBin'), cv = document.getElementById('scrapc'); if (!bin || !cv || !C) return;
     var R; try { R = C.Renderer(cv); } catch (e) { return; }
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
+    cv.addEventListener('webglcontextrestored', function () {
+      try { R = C.Renderer(cv); R.resize(); atl = {}; list = []; queue = []; stack = 0; if (meta && visible) { drop(cur); go(); } } catch (e) { console.error(e); }
+    });
     var tabs = [].slice.call(document.querySelectorAll('.lta .pp'));
     var meta = null, atl = {}, list = [], queue = [], cur = 0, stack = 0, visible = false, running = false, acc = 0, lt = 0;
     var grams = { t: 0, r: 0, n: 0 }, shown = 0, target = 0, grab = null, gi = -1, mouse = { x: 0, y: 0 };

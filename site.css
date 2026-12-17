@@ -708,3 +708,6 @@ html:not(.js) .typed .ch{opacity:1}
 }
 
 .lth.nogl .lth-still{height:min(74vh,720px)}
+/* photo fallback sits exactly where the hanging trousers would */
+.lth.nogl .lth-still{top:calc(63px + (100vh - 63px) * .14);left:68%;right:auto;height:calc((100vh - 63px) * .64);max-width:46vw;object-fit:contain;transform:translateX(-50%)}
+@media (max-width:760px){.lth.nogl .lth-still{top:40vh;left:50%;height:42vh;max-width:90vw}}
