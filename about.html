@@ -8,110 +8,138 @@
 <link rel="preload" href="fonts/jacquard-24-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <style>
-/* About & CV: a printed record sleeve. Fabric swatches as the colour bar, the roles as a track list, a torn-paper portrait, the CV as two sides of a record */
+/* About & CV. A contact sheet of Camilo: twelve frames in black and white, a red grease-pencil circle on the pick, a loupe that shows each frame in colour.
+   Type: Jacquard for headlines only, Archivo for everything you read, the hand only for the marks on the sheet. */
 @font-face{font-family:'Reenie Beanie';src:url(fonts/reenie-beanie-latin-400-normal.woff2) format('woff2');font-display:swap}
 .grain{position:absolute;inset:-130px;z-index:6;pointer-events:none;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -.2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");}
-/* the sleeve: an off-white printed card holding his name, a colour bar cut from his own garments, the roles as contents, and three photographs from discard to renewal */
-.sv-wrap{background:#E4E1DA;padding:clamp(24px,4vw,52px) var(--pad) clamp(56px,7vw,100px);position:relative;overflow:hidden}
-.sv-wrap .grain{z-index:3}
-.sv{position:relative;z-index:1;color:var(--black);max-width:1120px;margin:0 auto;background:#F7F5F0;padding:clamp(22px,3.4vw,48px) clamp(20px,3.4vw,48px) clamp(18px,2.6vw,34px);box-shadow:0 1px 0 rgba(0,0,0,.05),0 30px 60px -30px rgba(40,30,20,.35),inset 0 0 0 1px rgba(0,0,0,.04);background-image:radial-gradient(120% 80% at 50% 50%,rgba(0,0,0,0) 60%,rgba(80,60,30,.07));transform:rotate(-.35deg)}
-.sv-name{font-size:clamp(42px,6.8vw,98px);line-height:.9;margin:0;white-space:nowrap}
-.sv-row{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);margin-top:clamp(10px,1.4vw,18px)}
-.sv-bar{display:flex;flex:0 0 auto;width:clamp(150px,30%,330px);height:clamp(18px,2vw,26px)}
-.sv-bar span{flex:1;background-size:cover;background-position:center}
-.sv-t{margin:0;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;font-size:clamp(26px,3.4vw,50px);line-height:1;letter-spacing:-.005em}
-.sv-trk{list-style:none;margin:clamp(10px,1.4vw,16px) 0 0;padding:0;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:clamp(11.5px,1.12vw,15.5px);line-height:1.4;letter-spacing:.01em}
-.sv-trk li{display:inline-block;white-space:nowrap;margin-right:.65em}
-.sv-trk b{font-family:'Archivo Num',Archivo,sans-serif;font-weight:800;color:var(--red);margin-right:.28em}
-.sv-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);margin-top:clamp(18px,2.6vw,34px);border-top:2px solid var(--black);padding-top:clamp(12px,1.6vw,20px)}
-.sv-p{position:relative;margin:0;aspect-ratio:3/3.7;overflow:hidden;background:#ECE9E2}
-.sv-p img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--ease)}
-.sv-p.cut img{object-fit:contain;padding:9% 8%}
-.sv-p.ph img{object-position:50% 40%}
-.sv-p:hover img{transform:scale(1.03)}
-.hw{position:absolute;left:8%;bottom:5%;font-family:'Reenie Beanie',cursive;font-size:clamp(30px,3.8vw,58px);line-height:1;color:var(--black);transform:rotate(-6deg);transform-origin:left bottom;clip-path:inset(-30% 100% -30% -5%);transition:clip-path 1.2s steps(16,end)}
-.sv-p.ph .hw{color:#F7F5F0;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.sv-p:nth-child(2) .hw{bottom:auto;top:4%;left:6%;transform:rotate(-4deg);color:var(--red)}
-.go .hw,.sv.in .hw{clip-path:inset(-30% -30% -30% -5%)}
-.sv.in .sv-p:nth-child(2) .hw{transition-delay:.45s}.sv.in .sv-p:nth-child(3) .hw{transition-delay:.9s}
-.sv-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-top:clamp(14px,2vw,24px);padding-top:clamp(12px,1.6vw,18px);border-top:1px solid var(--rule)}
-.sv-foot p{margin:0;font-size:14px;font-weight:500;color:var(--dim)}
-.cvbtn{display:inline-flex;align-items:center;gap:10px;background:var(--black);color:var(--stock);text-decoration:none;font-weight:700;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;padding:13px 18px;transition:background .25s ease}
-.cvbtn:hover,.cvbtn:focus-visible{background:var(--red)}
-/* arrival: the card settles, the photos come in one after another */
-.js .sv{opacity:0;transform:translateY(18px) rotate(-.35deg);transition:opacity .8s ease,transform 1.1s var(--ease)}
-.js .sv.in{opacity:1;transform:rotate(-.35deg)}
-.js .sv-p{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform 1s var(--ease)}
-.js .sv.in .sv-p{opacity:1;transform:none}
-.js .sv.in .sv-p:nth-child(2){transition-delay:.12s}.js .sv.in .sv-p:nth-child(3){transition-delay:.24s}
+.ab{--gut:clamp(20px,2.2vw,32px)}
+.ab-hero{position:relative;overflow:hidden;background:var(--stock);color:var(--black);padding:clamp(36px,6vh,72px) 0 clamp(48px,8vh,96px)}
+.ab-hero .grain{z-index:4}
+.ab-in{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start}
+.ab-l{grid-column:1/6;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(4px,1.4vh,16px) 0 clamp(26px,3vw,40px)}
+.ab-l>div{display:flex;flex-direction:column}
+.ab-lab{margin:0 0 clamp(18px,2.6vh,28px);font-size:13px;font-weight:500;color:var(--dim)}
+.ab-h{margin:0;font-size:clamp(52px,5.6vw,92px);line-height:.88;letter-spacing:.01em}
+.ab-h span{display:block}
+.ab-h span:nth-child(2){padding-left:.62em}
+.ab-bio{margin:0;max-width:34ch;font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:#22211f}
+.ab-links{display:flex;flex-wrap:wrap;gap:10px 26px;margin:clamp(24px,3.6vh,36px) 0 0;padding:16px 0 0;border-top:1px solid var(--black);list-style:none;font-size:15px;font-weight:600}
+.ab-links a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:color .2s ease}
+.ab-links a:hover,.ab-links a:focus-visible{color:var(--red)}
+.ab-links .pdf::after{content:" PDF";font-weight:500;color:var(--dim)}
 
-/* liner notes */
-.ln{background:var(--stock);border-top:1px solid var(--rule);padding:clamp(70px,10vw,140px) 0}
-.ln-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);align-items:start}
-.ln-q{font-size:clamp(40px,4.6vw,76px);line-height:.95;margin:0;color:var(--black)}
-.ln-c{columns:2 260px;column-gap:clamp(24px,3vw,44px);font-size:15.5px;line-height:1.6;color:#2b2a28}
-.ln-c p{margin:0 0 1em;break-inside:avoid}
-.ln-c p:first-child::first-line{font-weight:700}
+/* the sheet */
+.cs{grid-column:6/13;position:relative;margin:0;background:#FBFAF6;padding:clamp(14px,1.6vw,24px) clamp(14px,1.6vw,24px) clamp(10px,1.2vw,16px);box-shadow:0 1px 0 rgba(0,0,0,.06),0 24px 48px -28px rgba(40,30,20,.45)}
+.cs-top{display:flex;justify-content:space-between;gap:16px;margin:0 2px 10px;font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:600;font-size:11.5px;letter-spacing:.04em;color:#6c6a65}
+.cst{list-style:none;margin:0;padding:clamp(16px,1.7vw,22px) clamp(8px,.9vw,12px) clamp(8px,.9vw,12px);background:#111;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,.7vw,10px)}
+.cst+.cst{margin-top:clamp(6px,.7vw,10px)}
+.cst li{position:relative}
+.csf{all:unset;display:block;width:100%;aspect-ratio:1;cursor:zoom-in;position:relative}
+.csf img{display:block;width:100%;height:100%;filter:grayscale(1) contrast(1.18) brightness(1.03)}
+.csf:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.en{position:absolute;left:0;right:0;top:calc(-1 * clamp(14px,1.5vw,19px));display:flex;justify-content:space-between;font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:9.5px;letter-spacing:.06em;color:#bdb6a2;pointer-events:none}
+.en i{font-style:normal;opacity:.7}
+.cs-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:12px 2px 0;font-size:13px;font-weight:500;color:#3c3a37;min-height:1.4em}
+.cs-cap b{font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:700;color:var(--red);margin-right:8px}
+.cs-cap span:last-child{color:var(--dim)}
+/* grease pencil */
+.gp{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible}
+.gp path{fill:none;stroke:#C42B1F;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.gp .ring{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .9s cubic-bezier(.6,.05,.3,1)}
+.gp.on .ring{stroke-dashoffset:0}
+.gp-note{position:absolute;z-index:3;font-family:'Reenie Beanie',cursive;font-size:clamp(28px,2.4vw,38px);line-height:1;color:#C42B1F;white-space:nowrap;pointer-events:none;transform:rotate(-7deg);opacity:0;transition:opacity .5s ease .7s}
+.gp.on~.gp-note.show{opacity:1}
+/* loupe */
+.lp{position:fixed;left:0;top:0;z-index:20;width:170px;height:170px;border-radius:50%;pointer-events:none;background-repeat:no-repeat;background-color:#111;box-shadow:0 0 0 6px rgba(20,18,16,.92),0 0 0 7px rgba(255,255,255,.25),0 18px 40px rgba(0,0,0,.45);opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .2s ease,transform .25s var(--ease)}
+.lp.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* a frame, printed big */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(14,13,12,.94);display:grid;grid-template-rows:1fr auto;padding:clamp(16px,3vw,40px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.lb.open{opacity:1;visibility:visible;transition:opacity .3s ease}
+.lb img{justify-self:center;align-self:center;max-width:100%;max-height:calc(100svh - 140px);width:auto;height:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#E9E6DF;font-size:14px;padding-top:14px}
+.lb-bar b{font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;color:var(--red);margin-right:8px}
+.lb-nav{display:flex;gap:8px}
+.lb button{all:unset;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#E9E6DF;padding:10px 14px;border:1px solid #4a4743}
+.lb button:hover,.lb button:focus-visible{border-color:#E9E6DF}
 
-/* the CV as two sides of a record */
-.rec{background:#E4E1DA;color:var(--black);padding:clamp(70px,10vw,140px) 0 clamp(60px,8vw,110px);border-top:1px solid var(--rule)}
-.rec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:clamp(36px,5vw,64px)}
-.rec-h h2{font-size:clamp(46px,6vw,100px);line-height:.9;margin:0;color:var(--black)}
-.side+.side{margin-top:clamp(48px,6vw,80px)}
-.side-h{display:flex;align-items:baseline;gap:14px;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.06em;color:var(--dim);border-bottom:2px solid var(--black);padding-bottom:10px;margin:0}
-.side-h b{color:var(--red);font-size:22px}
-.tks{list-style:none;margin:0;padding:0}
-.tk{border-bottom:1px solid #CFCAC0}
-.tk-b{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:3em minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,.8fr) 7.5em;gap:14px;align-items:baseline;padding:18px 0;cursor:pointer;transition:padding .35s var(--ease),color .2s ease}
-.tk-b[disabled]{cursor:default}
-.tk-b[aria-expanded="true"]{padding-left:12px;color:var(--red)}
-@media (hover:hover){.tk-b:not([disabled]):hover{padding-left:12px;color:var(--red)}}
-.tk-b:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.tk-n{font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;color:var(--dim)}
-.tk-b[aria-expanded="true"] .tk-n{color:var(--red)}
-.tk-o{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:clamp(17px,1.6vw,24px);letter-spacing:.01em;line-height:1.1}
-.tk-r{font-size:15px;font-weight:500;color:#2b2a28}
-.tk-p{font-size:13.5px;color:var(--dim)}
-.tk-y{font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;text-align:right;color:#2b2a28}
-.tk-d{padding:0 0 22px calc(3em + 14px);max-width:72ch;color:#2b2a28;font-size:15px;line-height:1.6}
-.tk-d p{margin:0}
-.cred{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,60px);margin-top:clamp(48px,6vw,80px);padding-top:22px;border-top:2px solid var(--black)}
-.cred h3{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:var(--dim);margin:0 0 10px}
-.cred p{margin:0;font-size:15px;line-height:1.6;color:#2b2a28}
+/* the long version */
+.ab-txt{background:var(--stock);color:var(--black);border-top:1px solid var(--rule);padding:clamp(72px,10vw,140px) 0}
+.ab-txt .ab-in{row-gap:28px}
+.ab-txt h2{grid-column:1/6;margin:0;font-size:clamp(40px,4.2vw,68px);line-height:.92;color:var(--black)}
+.ab-cols{grid-column:6/13;columns:2 250px;column-gap:var(--gut);font-size:16px;line-height:1.62;color:#2b2a28}
+.ab-cols p{margin:0 0 1.1em;break-inside:avoid}
 
+/* CV */
+.cv{background:#ECE9E3;color:var(--black);border-top:1px solid var(--rule);padding:clamp(72px,10vw,140px) 0 clamp(60px,8vw,110px)}
+.cv-head{grid-column:1/13;display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:clamp(28px,4vw,48px)}
+.cv-head h2{margin:0;font-size:clamp(46px,5.4vw,88px);line-height:.9;color:var(--black)}
+.cv-head a{font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:5px}
+.cv-head a:hover{color:var(--red)}
+.cv-s{grid-column:1/13;display:grid;grid-template-columns:subgrid;border-top:2px solid var(--black);padding-top:18px}
+.cv-s+.cv-s{margin-top:clamp(40px,5vw,64px)}
+.cv-s h3{grid-column:1/4;margin:0;font-size:clamp(30px,2.6vw,42px);line-height:1;color:var(--black)}
+.cv-l{grid-column:4/13;list-style:none;margin:0;padding:0}
+.cv-e{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid #D2CDC3}
+.cv-e:last-child{border-bottom:0;margin-bottom:0}
+.cv-t{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.cv-t h4{margin:0;font-size:clamp(18px,1.45vw,22px);font-weight:700;line-height:1.2;letter-spacing:-.005em}
+.cv-y{flex:0 0 auto;font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;color:#3c3a37}
+.cv-r{margin:4px 0 0;font-size:16px;color:#22211f}
+.cv-r span{color:var(--dim);margin-left:12px}
+.cv-d{margin:10px 0 0;max-width:62ch;font-size:15px;line-height:1.55;color:#4a4844}
+.cv-x{grid-column:4/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--gut)}
+.cv-x h4{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--dim)}
+.cv-x p{margin:0;font-size:15.5px;line-height:1.6;color:#22211f}
 
-@media (max-width:900px){
- .sv{transform:none}.js .sv.in{transform:none}
- .sv-name{white-space:normal;font-size:clamp(40px,13vw,80px);line-height:.88}
- .sv-row{flex-wrap:wrap}.sv-bar{width:100%}
- .sv-ph{gap:6px}.hw{font-size:clamp(20px,6vw,34px);left:5%}
- .ln-in{grid-template-columns:1fr}
- .tk-b{grid-template-columns:2.4em minmax(0,1fr) auto;row-gap:4px}
- .tk-r{grid-column:2/4}.tk-p{grid-column:2/3}.tk-y{grid-column:3/4;grid-row:1}
- .tk-d{padding-left:calc(2.4em + 14px)}
- .cred{grid-template-columns:1fr}
+/* arrival */
+.js .ab-l>*,.js .cs{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform 1s var(--ease)}
+.ab-hero.in .ab-l>*,.ab-hero.in .cs{opacity:1;transform:none}
+.ab-hero.in .ab-l>*:nth-child(2){transition-delay:.14s}.ab-hero.in .cs{transition-delay:.1s}
+
+@media (max-width:980px){
+ .ab-l,.cs,.ab-txt h2,.ab-cols,.cv-head,.cv-s h3,.cv-l,.cv-x{grid-column:1/-1}
+ .cs{margin-top:40px}
+ .cv-s{display:block}.cv-s h3{margin-bottom:20px}
+ .cv-x{grid-template-columns:1fr 1fr;margin-top:8px}
+ .ab-h{font-size:clamp(48px,14vw,84px)}
+ .ab-h span:nth-child(2){padding-left:.4em}
 }
-@media (prefers-reduced-motion:reduce){.js .sv,.js .sv-p,.hw{transition:none!important}.js .sv,.js .sv-p{opacity:1}.hw{clip-path:none}}
+@media (max-width:560px){
+ .cs{margin-left:calc(var(--pad) * -.5);margin-right:calc(var(--pad) * -.5);padding:10px 10px 8px}
+ .cs-top{font-size:10px}
+ .en{font-size:8px}
+ .cv-x{grid-template-columns:1fr}
+ .cv-r span{display:block;margin:2px 0 0}
+ .cv-head{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.js .ab-l>*,.js .cs,.gp .ring,.lp,.lb{transition:none!important}.js .ab-l>*,.js .cs{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main"><a class="brand" href="home.html">Camilo Villegas Suarez</a><div class="links"><a href="liminal-threads.html">Liminal Threads</a><a href="index.html">Pieces</a><a href="editorial.html">Editorial</a><a href="about.html" aria-current="page">About &amp; CV</a></div></nav></header>
-<main>
-<section class="sv-wrap" aria-labelledby="sv-h">
-<article class="sv">
-<div class="sv-top">
-<h1 class="jq sv-name" id="sv-h">Camilo Villegas Suarez</h1>
-<div class="sv-row"><span class="sv-bar" role="img" aria-label="Fabric from his garments: Triple Denim, bone brown cargo, khaki camo, black track denim, white fray denim and the Red Slash Hoodie"><span style="background-image:url(img/sw/triple-denim.webp)" title="Triple Denim"></span><span style="background-image:url(img/sw/bone-brown-cargo.webp)" title="Bone brown cargo"></span><span style="background-image:url(img/sw/khaki-camo.webp)" title="Khaki camo"></span><span style="background-image:url(img/sw/black-track-denim.webp)" title="Black track denim"></span><span style="background-image:url(img/sw/white-fray-denim.webp)" title="White fray denim"></span><span style="background-image:url(img/sw/red-slash-hoodie.webp)" title="Red Slash Hoodie"></span></span><p class="sv-t">About &amp; CV</p></div>
-<ol class="sv-trk" aria-label="What he does"><li><b>1</b>Fashion designer</li><li><b>2</b>Upcycler</li><li><b>3</b>Seamster</li><li><b>4</b>Stylist</li><li><b>5</b>Model</li><li><b>6</b>Pattern making</li><li><b>7</b>Packaging</li><li><b>8</b>Digital fabrication</li><li><b>9</b>Cali to Madrid</li></ol>
+<main class="ab">
+<section class="ab-hero" aria-labelledby="ab-h">
+<div class="wrap ab-in">
+<div class="ab-l">
+<div><p class="ab-lab">About &amp; CV</p>
+<h1 class="jq ab-h" id="ab-h"><span>Between discard</span><span>and renewal</span></h1></div>
+<div><p class="ab-bio">Camilo Villegas Suarez is a Colombian fashion designer in Madrid. He takes second-hand clothes apart and builds them back as one-of-one pieces, then styles and models them himself.</p>
+<ul class="ab-links"><li><a class="pdf" href="cv/camilo-villegas-suarez-cv.pdf" download>Download CV</a></li><li><a href="mailto:camilovillegas777@gmail.com">Email</a></li><li><a href="https://www.instagram.com/camilovillegassuarez/">Instagram</a></li><li><a href="https://www.linkedin.com/in/camilovillegassuarez/">LinkedIn</a></li></ul></div>
 </div>
-<div class="sv-ph"><figure class="sv-p cut"><img src="img/62d689f605c2defd768c75ea46e5a948.webp" width="900" height="600" alt="Offcuts of black denim cut away from second-hand jeans, laid out on paper" decoding="async"><figcaption class="hw">discard</figcaption></figure><figure class="sv-p cut"><img src="img/24771acbd03f03ef33a8a37cb6967bea.webp" width="759" height="1045" alt="Black track denim, a Liminal Threads prototype rebuilt from the offcuts with white piping down each leg" decoding="async" fetchpriority="high"><figcaption class="hw">rework</figcaption></figure><figure class="sv-p ph"><img src="img/1102b7d610e05e6a568bcc57668eba8b.webp" width="1000" height="1500" alt="Camilo crossing a Madrid street in black track trousers with red side panels" decoding="async"><figcaption class="hw">renewal</figcaption></figure></div>
-<footer class="sv-foot"><p>Colombian fashion and comprehensive designer, Madrid. Open to internships and jobs.</p><a class="cvbtn" href="cv/camilo-villegas-suarez-cv.pdf" download>Download CV (PDF)</a></footer>
-</article>
+<figure class="cs" aria-label="Contact sheet: twelve frames of Camilo">
+<figcaption class="cs-top"><span>Contact sheet</span><span>Madrid</span><span>12 frames</span></figcaption>
+<ol class="cst" start="1"><li><button type="button" class="csf" data-i="0" data-full="img/fe065286a841053294a3f183d05f49d7.webp" data-w="1002" data-h="1500" data-cap="Metro shoot, Madrid" aria-label="Frame 1: Camilo in a red and black racing jacket, tie and bandana beside a Metro sign"><img src="img/cs/f01.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">1<i>1A</i></span></li><li><button type="button" class="csf" data-i="1" data-full="img/77b0c9c5b5fe24ae8c53159a6001bf7f.webp" data-w="1100" data-h="1436" data-cap="Yellow facade, Madrid" aria-label="Frame 2: Camilo in a black cardigan, tie and wide beige trousers against a sunlit yellow facade"><img src="img/cs/f02.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">2<i>2A</i></span></li><li><button type="button" class="csf" data-i="2" data-full="img/1102b7d610e05e6a568bcc57668eba8b.webp" data-w="1000" data-h="1500" data-cap="Crossing, track trousers" aria-label="Frame 3: Camilo crossing a zebra crossing in black track trousers with red side panels"><img src="img/cs/f03.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">3<i>3A</i></span></li><li><button type="button" class="csf" data-i="3" data-full="img/2e1e9f3ae87f67a2c09e7af22d284610.webp" data-w="987" data-h="1500" data-cap="Metro stairs" aria-label="Frame 4: Camilo sitting on Metro stairs, head down, in the racing jacket and wide jeans"><img src="img/cs/f04.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">4<i>4A</i></span></li></ol><ol class="cst" start="5"><li><button type="button" class="csf" data-i="4" data-full="img/3881f454b18fa9bb2dcbaefc3e6cb8fb.webp" data-w="1050" data-h="1400" data-cap="On the Metro" aria-label="Frame 5: Camilo standing in a Metro carriage while a photographer shoots"><img src="img/cs/f05.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">5<i>5A</i></span></li><li><button type="button" class="csf" data-i="5" data-full="img/6b93b75a797e812cc4764560f1cdcc58.webp" data-w="1028" data-h="1500" data-cap="Neon corner" aria-label="Frame 6: Camilo on a phone call outside a shop lit in red neon at night"><img src="img/cs/f06.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">6<i>6A</i></span></li><li><button type="button" class="csf" data-i="6" data-full="img/d76761b166657bcfea77369acd743c03.webp" data-w="900" data-h="1600" data-cap="With the dog" aria-label="Frame 7: Camilo in a checked shirt and white trousers walking a dog in the sun"><img src="img/cs/f07.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">7<i>7A</i></span></li><li><button type="button" class="csf" data-i="7" data-full="img/d7f354eae1225a1f4316e9e8bc73943a.webp" data-w="787" data-h="1400" data-cap="Behind the camera" aria-label="Frame 8: Camilo in a red cap at a café table while a photographer shoots him"><img src="img/cs/f08.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">8<i>8A</i></span></li></ol><ol class="cst" start="9"><li><button type="button" class="csf" data-i="8" data-full="img/124eff1a55996eff8dd2a07a292850a4.webp" data-w="1100" data-h="1467" data-cap="Glass building" aria-label="Frame 9: Camilo leaning on a railing outside a glass building, drinking a coffee"><img src="img/cs/f09.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">9<i>9A</i></span></li><li><button type="button" class="csf" data-i="9" data-full="img/17fdd705796a201a287762002a60a88b.webp" data-w="1100" data-h="1375" data-cap="Red Slash Hoodie" aria-label="Frame 10: Camilo crossing a Madrid street in the Red Slash Hoodie"><img src="img/cs/f10.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">10<i>10A</i></span></li><li><button type="button" class="csf" data-i="10" data-full="img/29aa64d9787c4b6683bac8eb2a19c518.webp" data-w="1016" data-h="1500" data-cap="Metro platform" aria-label="Frame 11: Camilo on a Metro platform as a train blurs past"><img src="img/cs/f11.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">11<i>11A</i></span></li><li><button type="button" class="csf" data-i="11" data-full="img/4d6fbee748d8eb913c5c08c8dc7887ae.webp" data-w="1100" data-h="733" data-cap="Film still" aria-label="Frame 12: A still from his short film: legs in worn denim on a stained tiled floor"><img src="img/cs/f12.webp" width="640" height="640" alt="" decoding="async"></button><span class="en" aria-hidden="true">12<i>12A</i></span></li></ol>
+<svg class="gp" aria-hidden="true" focusable="false"></svg>
+<span class="gp-note" aria-hidden="true">this one</span>
+<p class="cs-cap" aria-live="polite"></p>
+</figure>
+</div>
+<div class="grain" aria-hidden="true"></div>
 </section>
 
-<section class="ln" aria-labelledby="ln-h"><div class="wrap ln-in">
-<h2 class="jq ln-q" id="ln-h">Every piece carries its past with it</h2>
-<div class="ln-c">
+<section class="ab-txt" aria-labelledby="ab-txt-h"><div class="wrap ab-in">
+<h2 class="jq" id="ab-txt-h">Every piece carries its past with it</h2>
+<div class="ab-cols">
 <p>I’m Camilo Villegas Suarez, a Colombian fashion and comprehensive designer. I studied a Bachelor in Design at IE University’s School of Architecture &amp; Design and a Master in Fashion Design at Universidad Europea.</p>
 <p>My practice is built on upcycling. I treat second-hand garments as raw material and leave their histories visible: exposed seams, inverted panels, original pockets and stitching lines.</p>
 <p>Because I also style and model, I think about clothes the whole way through, from the cutting table to the body to the photograph.</p>
@@ -119,15 +147,16 @@
 </div>
 </div></section>
 
-<section class="rec" aria-labelledby="rec-h"><div class="wrap">
-<div class="rec-h"><h2 class="jq" id="rec-h">The record</h2><a class="cvbtn" href="cv/camilo-villegas-suarez-cv.pdf" download>Download CV (PDF)</a></div>
-<div class="side"><h3 class="side-h"><b>A</b>Experience</h3><ol class="tks"><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a0"><span class="tk-n">01</span><span class="tk-o">Distripaper S.L.</span><span class="tk-r">Design &amp; Production Intern</span><span class="tk-p">Alcorcón, Spain</span><span class="tk-y">Jun–Aug 2026</span></button><div class="tk-d" id="a0" hidden><p>Designed and adapted graphics for events and retail, managing prepress, proofing and production on fabric, vinyl and paper.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a1"><span class="tk-n">02</span><span class="tk-o">Volcafe Iberia</span><span class="tk-r">Trading Intern</span><span class="tk-p">Madrid, Spain</span><span class="tk-y">Jun–Sep 2024</span></button><div class="tk-d" id="a1" hidden><p>Optimised sample supply processes, carried out market research and executed client-focused trade operations.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a2"><span class="tk-n">03</span><span class="tk-o">June &amp; July</span><span class="tk-r">Graphic Design Intern</span><span class="tk-p">Bogotá, Colombia</span><span class="tk-y">Aug 2023</span></button><div class="tk-d" id="a2" hidden><p>Designed and managed social media posts and web pages for marketing and promotional campaigns.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a3"><span class="tk-n">04</span><span class="tk-o">Colombina S.A.S.</span><span class="tk-r">UX / Packaging Design Intern</span><span class="tk-p">Cali, Colombia</span><span class="tk-y">Jul 2023</span></button><div class="tk-d" id="a3" hidden><p>Designed product packages, advertising campaigns and sales-force uniforms for the Colombian multinational.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a4"><span class="tk-n">05</span><span class="tk-o">FCB National Basketball</span><span class="tk-r">Regional Basketball Player</span><span class="tk-p">Cali, Colombia</span><span class="tk-y">2019</span></button><div class="tk-d" id="a4" hidden><p>Selected among the top 12 players in Valle del Cauca to represent the region at the National Games in Bucaramanga.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a5"><span class="tk-n">06</span><span class="tk-o">Fundación Madre de Dios</span><span class="tk-r">Community Volunteer</span><span class="tk-p">Cali, Colombia</span><span class="tk-y">2017–2020</span></button><div class="tk-d" id="a5" hidden><p>Organised fundraising for educational programmes, promoting inclusion and participation in underserved communities.</p></div></li></ol></div>
-<div class="side"><h3 class="side-h"><b>B</b>Education</h3><ol class="tks"><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="b0"><span class="tk-n">01</span><span class="tk-o">Universidad Europea</span><span class="tk-r">Master in Fashion Design</span><span class="tk-p">Madrid, Spain</span><span class="tk-y">Oct 2026</span></button><div class="tk-d" id="b0" hidden><p>The pattern-making, construction and collection work behind the Liminal Threads thesis.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="b1"><span class="tk-n">02</span><span class="tk-o">IE University</span><span class="tk-r">Bachelor in Comprehensive Design</span><span class="tk-p">Madrid, Spain</span><span class="tk-y">Jul 2025</span></button><div class="tk-d" id="b1" hidden><p>School of Architecture &amp; Design: product, graphic, branding, packaging and digital fabrication.</p></div></li><li class="tk"><button type="button" class="tk-b" disabled><span class="tk-n">03</span><span class="tk-o">Colegio Bolívar</span><span class="tk-r">Bachiller Colombiano &amp; American High School Diploma</span><span class="tk-p">Cali, Colombia</span><span class="tk-y">Jun 2021</span></button></li></ol></div>
-<div class="cred">
-<div><h3>Skills</h3><p>Pattern making &amp; construction, Rhino 3D, Fusion 360, wood and metal work, Adobe Suite, Procreate, Figma, design thinking, social media management.</p></div>
-<div><h3>Languages</h3><p>Spanish, native<br>English, fluent<br>German, basic</p></div>
-<div><h3>Off the record</h3><p>Sewing, fashion curation, swimming, climbing, basketball, hiking, chess.</p></div>
-</div>
+<section class="cv" aria-labelledby="cv-h"><div class="wrap ab-in">
+<div class="cv-head"><h2 class="jq" id="cv-h">Curriculum</h2><a href="cv/camilo-villegas-suarez-cv.pdf" download>Download CV (PDF)</a></div>
+<div class="cv-s"><h3 class="jq">Experience</h3><ol class="cv-l" reversed><li class="cv-e"><div class="cv-t"><h4>Distripaper S.L.</h4><span class="cv-y">Jun–Aug 2026</span></div><p class="cv-r">Design and production intern<span>Alcorcón, Spain</span></p><p class="cv-d">Designed and adapted graphics for events and retail, managing prepress, proofing and production on fabric, vinyl and paper.</p></li><li class="cv-e"><div class="cv-t"><h4>Volcafe Iberia</h4><span class="cv-y">Jun–Sep 2024</span></div><p class="cv-r">Trading intern<span>Madrid, Spain</span></p><p class="cv-d">Optimised sample supply processes, carried out market research and executed client-focused trade operations.</p></li><li class="cv-e"><div class="cv-t"><h4>June &amp; July</h4><span class="cv-y">Aug 2023</span></div><p class="cv-r">Graphic design intern<span>Bogotá, Colombia</span></p><p class="cv-d">Designed and managed social media posts and web pages for marketing and promotional campaigns.</p></li><li class="cv-e"><div class="cv-t"><h4>Colombina S.A.S.</h4><span class="cv-y">Jul 2023</span></div><p class="cv-r">UX and packaging design intern<span>Cali, Colombia</span></p><p class="cv-d">Designed product packages, advertising campaigns and sales-force uniforms for the Colombian multinational.</p></li><li class="cv-e"><div class="cv-t"><h4>FCB National Basketball</h4><span class="cv-y">2019</span></div><p class="cv-r">Regional basketball player<span>Cali, Colombia</span></p><p class="cv-d">Selected among the top 12 players in Valle del Cauca to represent the region at the National Games in Bucaramanga.</p></li><li class="cv-e"><div class="cv-t"><h4>Fundación Madre de Dios</h4><span class="cv-y">2017–2020</span></div><p class="cv-r">Community volunteer<span>Cali, Colombia</span></p><p class="cv-d">Organised fundraising for educational programmes, promoting inclusion and participation in underserved communities.</p></li></ol></div>
+<div class="cv-s"><h3 class="jq">Education</h3><ol class="cv-l" reversed><li class="cv-e"><div class="cv-t"><h4>Universidad Europea</h4><span class="cv-y">Oct 2026</span></div><p class="cv-r">Master in Fashion Design<span>Madrid, Spain</span></p></li><li class="cv-e"><div class="cv-t"><h4>IE University</h4><span class="cv-y">Jul 2025</span></div><p class="cv-r">Bachelor in Comprehensive Design<span>Madrid, Spain</span></p></li><li class="cv-e"><div class="cv-t"><h4>Colegio Bolívar</h4><span class="cv-y">Jun 2021</span></div><p class="cv-r">Bachiller Colombiano and American High School Diploma<span>Cali, Colombia</span></p></li></ol></div>
+<div class="cv-s"><h3 class="jq">Also</h3>
+<div class="cv-x">
+<div><h4>Skills</h4><p>Pattern making and construction, Rhino 3D, Fusion 360, wood and metal work, Adobe Suite, Procreate, Figma, design thinking, social media management.</p></div>
+<div><h4>Languages</h4><p>Spanish, native<br>English, fluent<br>German, basic</p></div>
+<div><h4>Off duty</h4><p>Sewing, fashion curation, swimming, climbing, basketball, hiking, chess.</p></div>
+</div></div>
 </div></section>
 
 <section class="contact"><div class="wrap">
@@ -141,17 +170,63 @@
 <p class="lab fine">© 2026 Camilo Villegas Suarez. Design, styling, modeling.</p>
 </div></section>
 <footer class="wrap pfoot"><a href="editorial.html">← Editorial</a><a href="home.html">Next: Home →</a></footer>
-</main>
-<script src="pages.js"></script>
-
+</main><script src="pages.js"></script>
 <script>
-/* About: reveal the sleeve and write the captions on; open CV entries */
+/* About: the contact sheet. A red grease-pencil ring marks the pick; hovering shows a frame in colour under a loupe; a click prints it big. */
 (function(){
-  var sv=document.querySelector('.sv');
-  if(sv){ requestAnimationFrame(function(){ setTimeout(function(){ sv.classList.add('in'); },120); }); }
-  [].forEach.call(document.querySelectorAll('.tk-b[aria-controls]'),function(b){
-    b.addEventListener('click',function(){ var d=document.getElementById(b.getAttribute('aria-controls')), open=b.getAttribute('aria-expanded')==='true'; b.setAttribute('aria-expanded',String(!open)); d.hidden=open; });
-  });
+  var hero=document.querySelector('.ab-hero'), cs=document.querySelector('.cs'); if(!cs) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fr=[].slice.call(cs.querySelectorAll('.csf')), svg=cs.querySelector('.gp'), note=cs.querySelector('.gp-note'), cap=cs.querySelector('.cs-cap');
+  var seed=11; function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+  /* a ring drawn by hand: slightly egg-shaped, starts and ends past itself */
+  function ring(cx,cy,rx,ry){ var pts=[], a0=-2.3, turns=1.12, n=46; for(var k=0;k<=n;k++){ var t=a0+k/n*Math.PI*2*turns, wob=1+(rnd()-.5)*.05+(k/n)*.06; pts.push([cx+Math.cos(t)*rx*wob, cy+Math.sin(t)*ry*wob]); }
+    var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1); for(var k=1;k<pts.length;k++){ d+=' L'+pts[k][0].toFixed(1)+' '+pts[k][1].toFixed(1); } return d; }
+  var pick=0;
+  function mark(i,first){
+    var r=cs.getBoundingClientRect(), b=fr[i].getBoundingClientRect();
+    svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+    var cx=b.left-r.left+b.width/2, cy=b.top-r.top+b.height/2;
+    svg.innerHTML='<path class="ring" d="'+ring(cx,cy,b.width*.66,b.height*.62)+'"/>';
+    var p=svg.querySelector('path'), L=p.getTotalLength(); p.style.setProperty('--len',L);
+    svg.classList.remove('on'); void svg.getBoundingClientRect();
+    requestAnimationFrame(function(){ svg.classList.add('on'); });
+    if(first){
+      var left=cx-b.width*1.25>-(r.left-8);
+      if(left){ note.style.left=(cx-b.width*1.25)+'px'; note.style.top=(cy-b.height*.92)+'px';
+        var ax=cx-b.width*.86, ay=cy-b.height*.66, bx=cx-b.width*.6, by=cy-b.height*.4;
+        svg.insertAdjacentHTML('beforeend','<path class="ring" style="--len:120" d="M'+ax+' '+ay+' Q '+(ax+8)+' '+(by-4)+' '+bx+' '+by+' M'+bx+' '+by+' l -11 -2 M'+bx+' '+by+' l -1 -11"/>');
+      } else { note.style.left=(cx+b.width*.42)+'px'; note.style.top=(cy-b.height*1.02)+'px'; }
+      note.classList.add('show');
+    } else { note.classList.remove('show'); }
+    cap.innerHTML='<span><b>'+(i+1)+'</b>'+fr[i].dataset.cap+'</span><span>'+(matchMedia('(pointer:fine)').matches?'Click':'Tap')+' a frame to print it</span>';
+    pick=i;
+  }
+  /* loupe */
+  var lp=document.createElement('div'); lp.className='lp'; lp.setAttribute('aria-hidden','true'); document.body.appendChild(lp);
+  if(matchMedia('(pointer:fine)').matches && !reduce){
+    var Z=2.6;
+    fr.forEach(function(f){
+      f.addEventListener('pointermove',function(e){ var b=f.getBoundingClientRect(), x=(e.clientX-b.left)/b.width, y=(e.clientY-b.top)/b.height, S=b.width*Z;
+        lp.style.backgroundImage='url('+f.querySelector('img').src+')'; lp.style.backgroundSize=S+'px '+S+'px';
+        lp.style.backgroundPosition=(85-x*S)+'px '+(85-y*S)+'px'; lp.style.left=e.clientX+'px'; lp.style.top=e.clientY+'px'; lp.classList.add('on'); });
+      f.addEventListener('pointerleave',function(){ lp.classList.remove('on'); });
+    });
+  }
+  /* print it big */
+  var lb=document.createElement('div'); lb.className='lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Frame');
+  lb.innerHTML='<img alt=""><div class="lb-bar"><p class="lb-c"></p><div class="lb-nav"><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button><button type="button" data-x>Close</button></div></div>';
+  document.body.appendChild(lb);
+  var lbi=lb.querySelector('img'), lbc=lb.querySelector('.lb-c'), cur=0, back=null;
+  function show(i){ cur=(i+fr.length)%fr.length; var f=fr[cur]; lbi.src=f.dataset.full; lbi.width=f.dataset.w; lbi.height=f.dataset.h; lbi.alt=f.getAttribute('aria-label').replace(/^Frame \d+: /,''); lbc.innerHTML='<b>'+(cur+1)+'</b>'+f.dataset.cap; mark(cur,false); }
+  function open(i){ back=document.activeElement; show(i); lb.classList.add('open'); document.documentElement.style.overflow='hidden'; lb.querySelector('[data-x]').focus(); }
+  var kb=false; addEventListener('keydown',function(){ kb=true; }); addEventListener('pointerdown',function(){ kb=false; });
+  function close(){ lb.classList.remove('open'); document.documentElement.style.overflow=''; if(back&&kb) back.focus({preventScroll:true}); else if(back&&back.blur) back.blur(); }
+  fr.forEach(function(f,i){ f.addEventListener('click',function(){ lp.classList.remove('on'); open(i); }); });
+  lb.addEventListener('click',function(e){ var t=e.target; if(t.dataset.d) show(cur+(+t.dataset.d)); else if(t.hasAttribute('data-x')||t===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open')) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') show(cur+1); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='Tab'){ var b=[].slice.call(lb.querySelectorAll('button')), a=document.activeElement, k=b.indexOf(a); if(e.shiftKey&&k<=0){ e.preventDefault(); b[b.length-1].focus(); } else if(!e.shiftKey&&k===b.length-1){ e.preventDefault(); b[0].focus(); } } });
+  function start(){ hero.classList.add('in'); setTimeout(function(){ mark(0,true); }, reduce?0:650); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ requestAnimationFrame(start); }); else start();
+  var t; addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(function(){ mark(pick,pick===0&&note.classList.contains('show')); },150); });
 })();
 </script>
 </body>
