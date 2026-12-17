@@ -55,7 +55,7 @@
         p.setAttribute('d', 'M' + (-EXT) + ' ' + (Y0 + o) + 'Q' + (SW / 2) + ' ' + (Y0 + 2 * SAG + o) + ' ' + (SW + EXT) + ' ' + (Y0 + o));
         if (n === 0) p.setAttribute('stroke-width', sw);
       });
-      if (!ready || wasMobile !== mobile) scroller.scrollLeft = mobile ? Math.min(120, gs[0].w * 0.35) : (SW - W) / 2;
+      if (!ready || wasMobile !== mobile) { scroller.scrollLeft = mobile ? Math.min(120, gs[0].w * 0.35) : (SW - W) / 2; lx = scroller.scrollLeft; sec.style.setProperty('--wx', Math.round(-lx * 0.4)); }
       hintDefault = mobile ? 'Swipe, tap a piece' : 'Pick a piece';
       if (hov < 0) hintT.textContent = hintDefault;
       progress();
@@ -186,7 +186,7 @@
     }
     function fill(g) {
       var card = $('#p' + g.piece); if (!card) return;
-      $('#pCount').textContent = ('0' + (g.i + 1)).slice(-2) + ' / ' + ('0' + gs.length).slice(-2);
+      $('#pCount').textContent = '';
       $('#pTitle').textContent = g.name;
       $('#pNo').textContent = $('.no', card).textContent;
       $('#pDesc').innerHTML = $('.txt p', card).innerHTML;

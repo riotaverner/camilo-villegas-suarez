@@ -68,9 +68,9 @@
     function setup() {
       world = false; fallV = 0; landed = false;
       R.resize(); var W = R.W, H = R.H, mob = W < 760, navh = 63, ar = img.naturalWidth / img.naturalHeight;
-      var gh = mob ? H * .5 : (H - navh) * .74, gw = gh * ar;
+      var gh = mob ? H * .42 : (H - navh) * .64, gw = gh * ar;
       if (!mob && gw > W * .46) { gw = W * .46; gh = gw / ar; }
-      var gx = (mob ? W * .5 : W * .68) - gw / 2, gy = mob ? H * .44 : navh + (H - navh) * .16;
+      var gx = (mob ? W * .5 : W * .68) - gw / 2, gy = mob ? H * .4 : navh + (H - navh) * .14;
       var A = C.alphaOf(img, null, 220);
       if (cl) R.release(cl);
       var QS = new URLSearchParams(location.search), two = QS.has('two'), fk = QS.has('fk') ? +QS.get('fk') : FK, fd = QS.has('fd') ? +QS.get('fd') : FD;

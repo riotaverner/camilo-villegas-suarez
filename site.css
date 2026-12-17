@@ -1,6 +1,6 @@
 /* Camilo Villegas Suarez — shared styles for Home, Liminal Threads, Editorial and About.
    Language: printed collage. Off-white stock, ink, one red, tiny type as texture, photocopied scraps. */
-@font-face{font-family:'Jacquard 24';src:url(fonts/jacquard-24-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Jacquard 24';src:url(fonts/jacquard-24-latin-400-normal.woff2) format('woff2');font-display:block}
 @font-face{font-family:Archivo;src:url(fonts/archivo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{--ink:#1A1918;--stock:#F5F3EF;--black:#101010;--bone:#EDEBE6;--red:#DC3B2F;--ox:#4A0404;--line:#3A3A3A;--dim:#55534F;--rule:#D9D5CC;--pad:24px;--navh:63px;--ease:cubic-bezier(.2,.75,.15,1)}
 *{box-sizing:border-box}
@@ -310,7 +310,7 @@ html:not(.js) .dev img,html:not(.js) img.dev{filter:none}
 /* ── Noir: the second mood (About, Editorial). Near-black grain, one portrait lit in a frame, silver type, a signature. ── */
 @font-face{font-family:'Mrs Saint Delafield';src:url(fonts/mrs-saint-delafield-latin-400-normal.woff2) format('woff2');font-display:swap}
 .noir{position:relative;overflow:hidden;background:#0c0c0c;color:#CFCCC6;padding:clamp(56px,7vw,110px) 0 clamp(64px,8vw,120px);min-height:calc(100svh - var(--navh));display:flex;align-items:center}
-.noir::before{content:'';position:absolute;inset:-120px;pointer-events:none;opacity:.16;mix-blend-mode:screen;z-index:0;animation:grain .9s steps(1) infinite;
+.noir::before{content:'';position:absolute;inset:-120px;pointer-events:none;opacity:.16;mix-blend-mode:screen;z-index:0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
 .noir::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60% 70% at 62% 45%,rgba(255,255,255,.05),rgba(0,0,0,0) 60%),radial-gradient(130% 100% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%)}
 @keyframes grain{0%{transform:translate(0,0)}14%{transform:translate(-60px,34px)}28%{transform:translate(42px,-70px)}42%{transform:translate(-88px,-22px)}57%{transform:translate(70px,58px)}71%{transform:translate(-30px,90px)}85%{transform:translate(96px,-46px)}}
@@ -701,3 +701,14 @@ html:not(.js) .typed .ch{opacity:1}
  .about .r1{display:none}
 }
 @media (prefers-reduced-motion:reduce){.htag{transition:none}}
+
+/* review fixes, 17 Dec */
+#pCount{display:none}
+.rail .film{opacity:0;transition:opacity .6s ease}
+.rail.go .film,html:not(.js) .rail .film,html.static .rail .film{opacity:1}
+.rail.detail .film .xer{opacity:0;transition:opacity .4s}
+.minirail .pole{right:-4%}
+@media (max-width:820px){.minirail .pole{right:-40%}}
+.lth{-webkit-user-select:none;user-select:none}
+@media (max-width:640px){header .links{font-size:10px;letter-spacing:.04em;gap:0;flex-wrap:nowrap}header .links a{padding:10px 5px;white-space:nowrap}header nav{row-gap:4px}}
+@media (max-width:640px){.hero:not(.ed):not(.about):not(.lt) .r1{top:112px}}
