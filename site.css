@@ -706,3 +706,5 @@ html:not(.js) .typed .ch{opacity:1}
  .cov-top{font-size:10px}
  .letter-in{grid-template-columns:1fr}
 }
+
+.lth.nogl .lth-still{height:min(74vh,720px)}

@@ -26,6 +26,9 @@
       tex = R.texture(img); setup();
       var hi = new Image(); hi.onload = function () { hTex = R.texture(hi); makeHanger(); wake(); }; hi.src = svg.getAttribute('src');
       sec.classList.add('gl');
+      /* if the cloth never gets drawn (WebGL lost, or blocked inside an embedded frame), show the photograph instead of an empty stage */
+      cv.addEventListener('webglcontextlost', fail);
+      setTimeout(function () { var r = sec.getBoundingClientRect(); if (!drew && r.top < innerHeight && r.bottom > 0) fail(); }, 3000);
       window.addEventListener('resize', deb(setup, 250));
       var st = stEl = sec.querySelector('.lth-stage'); statsEl = document.querySelector('.lti + .stats') || document.querySelector('.stats');
       window.addEventListener('pointermove', function (e) {
@@ -58,6 +61,8 @@
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
       go();
     }
+    var drew = false;
+    function fail() { if (sec.classList.contains('nogl')) return; sec.classList.remove('gl', 'ghanger'); sec.classList.add('nogl'); visible = false; running = false; }
     function release() { if (grab >= 0) { grab = -1; patch = []; sec.classList.remove('grab'); } }
     var hinted = false; function hint() { if (!hinted) { hinted = true; var h = document.getElementById('lthHint'); if (h) h.classList.add('done'); } }
     function deb(f, ms) { var t; return function () { clearTimeout(t); t = setTimeout(f, ms); }; }
@@ -159,6 +164,7 @@
       if (!landed) R.draw(cl, { cam: camC, light: [-.35, -.55, .78], amb: .46, dif: .66, ccw: false, edgePass: true, off: [1.6, 2.8, -4], view: vC });
       if (!landed) R.draw(cl, { cam: camC, light: [-.35, -.55, .78], amb: .57, dif: .52, ccw: false, view: vC });
       if (hanger) R.draw(hanger, { cam: cam, light: [-.35, -.55, .78], amb: .62, dif: .45, ccw: false, view: vH });
+      drew = true;
       if (still > 90) { asleep = true; running = false; return; }
       requestAnimationFrame(loop);
     }
