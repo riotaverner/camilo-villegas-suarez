@@ -57,7 +57,7 @@
   /* Home: the roles turn over one at a time */
   var role = $('#role');
   if (role && !reduce) {
-    var roles = ['Fashion designer', 'Upcycler & seemster', 'Creator', 'Tailor', 'Stylist'], ri = 0;
+    var roles = ['Fashion designer', 'Upcycler & seamster', 'Creator', 'Tailor', 'Stylist'], ri = 0;
     setInterval(function () {
       role.classList.add('out');
       setTimeout(function () {

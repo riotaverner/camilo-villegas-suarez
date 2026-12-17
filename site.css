@@ -699,7 +699,7 @@ html:not(.js) .typed .ch{opacity:1}
  .cov{--H:74svh;--k:.86}
  .cov-bg,.cov-fg{left:calc(56vw - var(--H)*.7957*var(--k))}
  .cov-bg{-webkit-mask-image:none;mask-image:none}
- .cov-h{font-size:min(15.4vw,13svh)}
+ .cov-h{font-size:min(15.4vw,13svh);z-index:3;text-shadow:0 2px 16px rgba(0,0,0,.4)}
  .cov-lines{top:auto;bottom:calc(min(15.4vw,13svh) + 34px);transform:none;width:38vw;font-size:11.5px}
  .cov-lines li{padding:7px 0}
  .cov-cv{font-size:11px;padding:9px 10px;bottom:calc(min(15.4vw,13svh) + 34px)}
