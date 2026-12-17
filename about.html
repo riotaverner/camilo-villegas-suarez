@@ -7,24 +7,150 @@
 <meta name="description" content="About Camilo Villegas Suarez, a Colombian fashion designer based in Madrid: biography, education, CV and contact.">
 <link rel="preload" href="fonts/jacquard-24-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<style>
+/* About & CV: a printed record sleeve. Fabric swatches as the colour bar, the roles as a track list, a torn-paper portrait, the CV as two sides of a record */
+@font-face{font-family:'Reenie Beanie';src:url(fonts/reenie-beanie-latin-400-normal.woff2) format('woff2');font-display:swap}
+.grain{position:absolute;inset:-130px;z-index:6;pointer-events:none;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -.2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");}
+.sl{position:relative;overflow:hidden;background:var(--stock);color:var(--black);min-height:calc(100svh - 69px);display:flex;align-items:center}
+.sl .grain{z-index:6}
+.sl-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,90px);align-items:center;padding-top:clamp(30px,6vh,70px);padding-bottom:clamp(40px,7vh,80px)}
+.sl-l{display:flex;flex-direction:column;gap:clamp(14px,2.4vh,24px);min-width:0}
+.sl-h{font-size:clamp(56px,min(7.6vw,13svh),132px);line-height:.86;margin:0}
+.sl-h span{display:block}
+.sl-h span+span{margin-left:.5em}
+/* the colour bar is cut from his own garments, with pinking-shear edges */
+.sw{list-style:none;margin:4px 0 0;padding:0;display:flex;gap:10px;align-items:flex-start}
+.sw li{flex:0 0 auto;width:clamp(64px,6.4vw,96px);transform:rotate(var(--r));transition:transform .5s var(--ease)}
+.sw img{display:block;width:100%;aspect-ratio:1.48;object-fit:cover;clip-path:polygon(0 4%,4% 0,8% 4%,12% 0,16% 4%,20% 0,24% 4%,28% 0,32% 4%,36% 0,40% 4%,44% 0,48% 4%,52% 0,56% 4%,60% 0,64% 4%,68% 0,72% 4%,76% 0,80% 4%,84% 0,88% 4%,92% 0,96% 4%,100% 0,100% 96%,96% 100%,92% 96%,88% 100%,84% 96%,80% 100%,76% 96%,72% 100%,68% 96%,64% 100%,60% 96%,56% 100%,52% 96%,48% 100%,44% 96%,40% 100%,36% 96%,32% 100%,28% 96%,24% 100%,20% 96%,16% 100%,12% 96%,8% 100%,4% 96%,0 100%);filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
+.sw span{display:block;margin-top:6px;font-size:10.5px;font-weight:600;line-height:1.2;color:var(--dim)}
+.sw li:hover{transform:rotate(0deg) translateY(-4px)}
+/* the roles, set like a track list */
+.trk{list-style:none;margin:0;padding:0;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:clamp(13px,1.15vw,17px);line-height:1.35;letter-spacing:.01em;max-width:38em}
+.trk li{display:inline-block;white-space:nowrap;margin-right:.7em}
+.trk b{font-family:'Archivo Num',Archivo,sans-serif;font-weight:800;color:var(--red);margin-right:.3em}
+.sl-lede{max-width:46ch;font-size:15.5px;line-height:1.55;color:#2b2a28;margin:0}
+.sl-act{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.cvbtn{display:inline-flex;align-items:center;gap:10px;background:var(--black);color:var(--stock);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:14px 20px;transition:background .25s ease}
+.cvbtn:hover,.cvbtn:focus-visible{background:var(--red)}
+.sl-open{font-family:'Reenie Beanie',cursive;font-size:27px;line-height:1;color:var(--red);transform:rotate(-2deg)}
+
+/* torn-paper portrait */
+.torn{position:relative;justify-self:center;width:min(88%,calc((100svh - 69px - 170px)/1.06),540px);aspect-ratio:1/1.06}
+.torn-bk{position:absolute;background:#141312;z-index:0}
+.torn-bk.b1{inset:-3% -6% 12% 10%;transform:rotate(2.5deg);clip-path:var(--cp)}
+.torn-bk.b2{inset:46% 10% -4% -7%;transform:rotate(-3deg);background:#1d1b19;clip-path:var(--cp)}
+.st{position:absolute;inset:0;z-index:2;transform:translate(var(--x,0),var(--y,0)) rotate(var(--a,0deg));transition:transform 1.3s var(--ease);will-change:transform}
+.st .pa{position:absolute;inset:0;background:#f3f0e8;clip-path:var(--pp)}
+.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 74%;clip-path:var(--ip);filter:grayscale(1) contrast(1.12) brightness(1.28)}
+.note{position:absolute;z-index:7;font-family:'Reenie Beanie',cursive;color:#1f1d1b;font-size:clamp(26px,2.4vw,38px);line-height:.9;white-space:nowrap;pointer-events:none;clip-path:inset(0 100% 0 0);transition:clip-path 1.1s steps(18,end)}
+.note.n1{left:2%;top:-12%;transform:rotate(-5deg)}
+.note.n2{left:-34%;bottom:6%;transform:rotate(-6deg);color:var(--red)}
+.note svg{display:inline-block;vertical-align:top;width:56px;height:34px;margin:14px 0 0 6px;overflow:visible}
+.note svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sl.in .note{clip-path:inset(-20% -20% -20% -20%)}
+.sl.in .note.n2{transition-delay:.6s}
+
+/* liner notes */
+.ln{background:var(--stock);border-top:1px solid var(--rule);padding:clamp(70px,10vw,140px) 0}
+.ln-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);align-items:start}
+.ln-q{font-size:clamp(40px,4.6vw,76px);line-height:.95;margin:0;color:var(--black)}
+.ln-c{columns:2 260px;column-gap:clamp(24px,3vw,44px);font-size:15.5px;line-height:1.6;color:#2b2a28}
+.ln-c p{margin:0 0 1em;break-inside:avoid}
+.ln-c p:first-child::first-line{font-weight:700}
+
+/* the CV as two sides of a record */
+.rec{background:var(--ink);color:var(--bone);padding:clamp(70px,10vw,140px) 0 clamp(60px,8vw,110px);border-top:1px solid var(--line)}
+.rec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:clamp(36px,5vw,64px)}
+.rec-h h2{font-size:clamp(46px,6vw,100px);line-height:.9;margin:0;color:#FAFAF7}
+.rec .cvbtn{background:var(--bone);color:var(--black)}
+.rec .cvbtn:hover,.rec .cvbtn:focus-visible{background:var(--red);color:#fff}
+.side+.side{margin-top:clamp(48px,6vw,80px)}
+.side-h{display:flex;align-items:baseline;gap:14px;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.06em;color:#B8B6B0;border-bottom:2px solid var(--bone);padding-bottom:10px;margin:0}
+.side-h b{color:var(--red);font-size:22px}
+.tks{list-style:none;margin:0;padding:0}
+.tk{border-bottom:1px solid var(--line)}
+.tk-b{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:3em minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,.8fr) 7.5em;gap:14px;align-items:baseline;padding:18px 0;cursor:pointer;transition:padding .35s var(--ease),color .2s ease}
+.tk-b[disabled]{cursor:default}
+.tk-b[aria-expanded="true"]{padding-left:12px;color:#fff}
+@media (hover:hover){.tk-b:not([disabled]):hover{padding-left:12px;color:#fff}}
+.tk-b:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tk-n{font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;color:#8d8a84}
+.tk-b[aria-expanded="true"] .tk-n{color:var(--red)}
+.tk-o{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:clamp(17px,1.6vw,24px);letter-spacing:.01em;line-height:1.1}
+.tk-r{font-size:15px;font-weight:500;color:#d9d6cf}
+.tk-p{font-size:13.5px;color:#a19e98}
+.tk-y{font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;text-align:right;color:#d9d6cf}
+.tk-d{padding:0 0 22px calc(3em + 14px);max-width:72ch;color:#c9c6bf;font-size:15px;line-height:1.6}
+.tk-d p{margin:0}
+.cred{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,60px);margin-top:clamp(48px,6vw,80px);padding-top:22px;border-top:2px solid var(--bone)}
+.cred h3{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:#B8B6B0;margin:0 0 10px}
+.cred p{margin:0;font-size:15px;line-height:1.6;color:#d9d6cf}
+
+/* arrival */
+.js .sl-l>*{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .9s var(--ease)}
+.sl.in .sl-l>*{opacity:1;transform:none}
+.sl.in .sl-l>*:nth-child(2){transition-delay:.06s}.sl.in .sl-l>*:nth-child(3){transition-delay:.12s}.sl.in .sl-l>*:nth-child(4){transition-delay:.18s}.sl.in .sl-l>*:nth-child(5){transition-delay:.24s}.sl.in .sl-l>*:nth-child(6){transition-delay:.3s}
+
+@media (max-width:900px){
+ .sl{min-height:0}
+ .sl-in{grid-template-columns:1fr;gap:34px}
+ .torn{width:min(74vw,400px);margin:54px auto 10px;order:-1}
+ .sl-l{order:0}
+ .note.n1{left:-4%;top:-15%}.note.n2{left:auto;right:-6%;bottom:-11%}
+ .sw{overflow-x:auto;padding:6px 2px 4px;margin:0 calc(var(--pad)*-1);padding-left:var(--pad);padding-right:var(--pad);scrollbar-width:none}
+ .sw li{width:84px}
+ .ln-in{grid-template-columns:1fr}
+ .tk-b{grid-template-columns:2.4em minmax(0,1fr) auto;row-gap:4px}
+ .tk-r{grid-column:2/4}.tk-p{grid-column:2/3}.tk-y{grid-column:3/4;grid-row:1}
+ .tk-d{padding-left:calc(2.4em + 14px)}
+ .cred{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.st,.note,.js .sl-l>*{transition:none!important}.note{clip-path:none}.js .sl-l>*{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main"><a class="brand" href="home.html">Camilo Villegas Suarez</a><div class="links"><a href="liminal-threads.html">Liminal Threads</a><a href="index.html">Pieces</a><a href="editorial.html">Editorial</a><a href="about.html" aria-current="page">About &amp; CV</a></div></nav></header>
 <main>
-
-<section class="cov" aria-labelledby="cov-h">
-<img class="cov-bg" src="img/77b0c9c5b5fe24ae8c53159a6001bf7f.webp" width="1100" height="1436" alt="Camilo against a sunlit yellow facade in a black cardigan, white shirt, tan tie and wide beige trousers" fetchpriority="high" decoding="async">
-<h1 class="jq cov-h" id="cov-h"><span class="l1">Between discard</span> <span class="l2">and renewal</span></h1>
-<img class="cov-fg" src="img/about-figure.webp" width="1100" height="1436" alt="" aria-hidden="true" decoding="async">
-<p class="cov-top"><span>About</span><span>Portfolio 2026, Madrid</span></p>
-<ul class="cov-lines"><li>Colombian fashion and comprehensive designer</li><li>Bachelor in Design, IE University</li><li>Master in Fashion Design, Universidad Europea</li></ul>
-<a class="cov-cv" href="https://camilovillegassuarez.com/img/fca2c5f71a4fce130a32dc06e78186c4.pdf">Download CV (PDF) <span aria-hidden="true">↓</span></a>
+<section class="sl" aria-labelledby="sl-h">
+<div class="wrap sl-in">
+<div class="sl-l">
+<p class="lab">About &amp; CV</p>
+<h1 class="jq sl-h" id="sl-h"><span>Between discard</span><span>and renewal</span></h1>
+<ul class="sw" aria-label="Fabric from his Liminal Threads prototypes and the Red Slash Hoodie"><li style="--r:-3deg"><img src="img/sw/triple-denim.webp" width="135" height="91" alt=""><span>Triple Denim</span></li><li style="--r:2deg"><img src="img/sw/bone-brown-cargo.webp" width="135" height="91" alt=""><span>Bone brown cargo</span></li><li style="--r:-1.5deg"><img src="img/sw/khaki-camo.webp" width="125" height="85" alt=""><span>Khaki camo</span></li><li style="--r:3deg"><img src="img/sw/black-track-denim.webp" width="129" height="87" alt=""><span>Black track denim</span></li><li style="--r:-2deg"><img src="img/sw/white-fray-denim.webp" width="135" height="91" alt=""><span>White fray denim</span></li><li style="--r:1.5deg"><img src="img/sw/red-slash-hoodie.webp" width="178" height="121" alt=""><span>Red Slash Hoodie</span></li></ul>
+<ol class="trk" aria-label="What he does"><li><b>1</b>Fashion designer</li><li><b>2</b>Upcycler</li><li><b>3</b>Seamster</li><li><b>4</b>Stylist</li><li><b>5</b>Model</li><li><b>6</b>Pattern making</li><li><b>7</b>Packaging</li><li><b>8</b>Digital fabrication</li><li><b>9</b>Cali to Madrid</li></ol>
+<p class="sl-lede">Colombian fashion and comprehensive designer. Bachelor in Design at IE University, Master in Fashion Design at Universidad Europea. He takes second-hand clothes apart and builds them back as one-of-one pieces.</p>
+<div class="sl-act"><a class="cvbtn" href="cv/camilo-villegas-suarez-cv.pdf" download>Download CV (PDF)</a><span class="sl-open">open to internships &amp; jobs</span></div>
+</div>
+<div class="torn" data-src="img/fe065286a841053294a3f183d05f49d7.webp" role="img" aria-label="Portrait of Camilo in a red and black jacket and bandana, torn into strips like a collage">
+<span class="torn-bk b1" aria-hidden="true"></span><span class="torn-bk b2" aria-hidden="true"></span>
+<span class="note n1" aria-hidden="true">from Cali<svg viewBox="0 0 70 40"><path d="M6 2 C 14 14, 26 26, 46 36 M46 36 L 34 37 M46 36 L 41 25"/></svg></span>
+<span class="note n2" aria-hidden="true">now Madrid</span>
+</div>
+</div>
+<div class="grain" aria-hidden="true"></div>
 </section>
-<section class="stock letter"><div class="wrap letter-in">
-<p class="lede">I’m Camilo Villegas Suarez, a Colombian fashion and comprehensive designer. I studied a Bachelor in Design at IE University’s School of Architecture &amp; Design &amp; a Master in Fashion Design at Universidad Europea.</p>
-<div><p>My practice is built on upcycling. I treat second-hand garments as raw material and leave their histories visible: exposed seams, inverted panels, original pockets and stitching lines. Each piece carries its past with it. Because I also style and model, I think about clothes the whole way through, from the cutting table to the body to the photograph.</p>
-<p class="cov-open">Open to internship and job opportunities.</p></div>
+
+<section class="ln" aria-labelledby="ln-h"><div class="wrap ln-in">
+<h2 class="jq ln-q" id="ln-h">Every piece carries its past with it</h2>
+<div class="ln-c">
+<p>I’m Camilo Villegas Suarez, a Colombian fashion and comprehensive designer. I studied a Bachelor in Design at IE University’s School of Architecture &amp; Design and a Master in Fashion Design at Universidad Europea.</p>
+<p>My practice is built on upcycling. I treat second-hand garments as raw material and leave their histories visible: exposed seams, inverted panels, original pockets and stitching lines.</p>
+<p>Because I also style and model, I think about clothes the whole way through, from the cutting table to the body to the photograph.</p>
+<p>I bring fashion, product, graphic, branding, packaging and digital fabrication together to take every project from concept to finished piece. I’m open to internship and job opportunities.</p>
+</div>
 </div></section>
+
+<section class="rec" aria-labelledby="rec-h"><div class="wrap">
+<div class="rec-h"><h2 class="jq" id="rec-h">The record</h2><a class="cvbtn" href="cv/camilo-villegas-suarez-cv.pdf" download>Download CV (PDF)</a></div>
+<div class="side"><h3 class="side-h"><b>A</b>Experience</h3><ol class="tks"><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a0"><span class="tk-n">01</span><span class="tk-o">Distripaper S.L.</span><span class="tk-r">Design &amp; Production Intern</span><span class="tk-p">Alcorcón, Spain</span><span class="tk-y">Jun–Aug 2026</span></button><div class="tk-d" id="a0" hidden><p>Designed and adapted graphics for events and retail, managing prepress, proofing and production on fabric, vinyl and paper.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a1"><span class="tk-n">02</span><span class="tk-o">Volcafe Iberia</span><span class="tk-r">Trading Intern</span><span class="tk-p">Madrid, Spain</span><span class="tk-y">Jun–Sep 2024</span></button><div class="tk-d" id="a1" hidden><p>Optimised sample supply processes, carried out market research and executed client-focused trade operations.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a2"><span class="tk-n">03</span><span class="tk-o">June &amp; July</span><span class="tk-r">Graphic Design Intern</span><span class="tk-p">Bogotá, Colombia</span><span class="tk-y">Aug 2023</span></button><div class="tk-d" id="a2" hidden><p>Designed and managed social media posts and web pages for marketing and promotional campaigns.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a3"><span class="tk-n">04</span><span class="tk-o">Colombina S.A.S.</span><span class="tk-r">UX / Packaging Design Intern</span><span class="tk-p">Cali, Colombia</span><span class="tk-y">Jul 2023</span></button><div class="tk-d" id="a3" hidden><p>Designed product packages, advertising campaigns and sales-force uniforms for the Colombian multinational.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a4"><span class="tk-n">05</span><span class="tk-o">FCB National Basketball</span><span class="tk-r">Regional Basketball Player</span><span class="tk-p">Cali, Colombia</span><span class="tk-y">2019</span></button><div class="tk-d" id="a4" hidden><p>Selected among the top 12 players in Valle del Cauca to represent the region at the National Games in Bucaramanga.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="a5"><span class="tk-n">06</span><span class="tk-o">Fundación Madre de Dios</span><span class="tk-r">Community Volunteer</span><span class="tk-p">Cali, Colombia</span><span class="tk-y">2017–2020</span></button><div class="tk-d" id="a5" hidden><p>Organised fundraising for educational programmes, promoting inclusion and participation in underserved communities.</p></div></li></ol></div>
+<div class="side"><h3 class="side-h"><b>B</b>Education</h3><ol class="tks"><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="b0"><span class="tk-n">01</span><span class="tk-o">Universidad Europea</span><span class="tk-r">Master in Fashion Design</span><span class="tk-p">Madrid, Spain</span><span class="tk-y">Oct 2026</span></button><div class="tk-d" id="b0" hidden><p>The pattern-making, construction and collection work behind the Liminal Threads thesis.</p></div></li><li class="tk"><button type="button" class="tk-b" aria-expanded="false" aria-controls="b1"><span class="tk-n">02</span><span class="tk-o">IE University</span><span class="tk-r">Bachelor in Comprehensive Design</span><span class="tk-p">Madrid, Spain</span><span class="tk-y">Jul 2025</span></button><div class="tk-d" id="b1" hidden><p>School of Architecture &amp; Design: product, graphic, branding, packaging and digital fabrication.</p></div></li><li class="tk"><button type="button" class="tk-b" disabled><span class="tk-n">03</span><span class="tk-o">Colegio Bolívar</span><span class="tk-r">Bachiller Colombiano &amp; American High School Diploma</span><span class="tk-p">Cali, Colombia</span><span class="tk-y">Jun 2021</span></button></li></ol></div>
+<div class="cred">
+<div><h3>Skills</h3><p>Pattern making &amp; construction, Rhino 3D, Fusion 360, wood and metal work, Adobe Suite, Procreate, Figma, design thinking, social media management.</p></div>
+<div><h3>Languages</h3><p>Spanish, native<br>English, fluent<br>German, basic</p></div>
+<div><h3>Off the record</h3><p>Sewing, fashion curation, swimming, climbing, basketball, hiking, chess.</p></div>
+</div>
+</div></section>
+
 <section class="contact"><div class="wrap">
 <p class="lab">Contact</p>
 <h2 class="jq big typed" aria-label="Let’s make something new from something old"><span class="tw" aria-hidden="true">Let’s make something new from something old</span></h2>
@@ -38,5 +164,48 @@
 <footer class="wrap pfoot"><a href="editorial.html">← Editorial</a><a href="home.html">Next: Home →</a></footer>
 </main>
 <script src="pages.js"></script>
+
+<script>
+/* About: tear the portrait into strips with ragged paper edges, settle them a little out of line, open CV entries */
+(function(){
+  var torn=document.querySelector('.torn'), sl=document.querySelector('.sl');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+  /* a torn line: a slow wander plus fine fibres, never a regular zigzag */
+  function edge(y,jit,step){ var pts=[], ph=rnd()*6.3, ph2=rnd()*6.3; for(var x=0;x<=100;x+=step){ var w=Math.sin(x/13+ph)*.55+Math.sin(x/5.3+ph2)*.25; pts.push([x, y+jit*(w+(rnd()-.5)*.45)]); } return pts; }
+  function poly(top,bot){ return 'polygon('+top.map(function(p){return p[0]+'% '+p[1].toFixed(2)+'%'}).concat(bot.slice().reverse().map(function(p){return p[0]+'% '+p[1].toFixed(2)+'%'})).join(',')+')'; }
+  function grow(pts,d){ return pts.map(function(p){ return [p[0], p[1]+d*(.55+rnd()*.9)]; }); }
+  if(torn){
+    var src=torn.getAttribute('data-src'), N=5, cuts=[0,21,40,58,79,100];
+    var tops=[], k;
+    for(k=0;k<=N;k++){ tops.push(k===0?edge(-2,0,10):k===N?edge(102,0,10):edge(cuts[k],1.5,1)); }
+    var rest=[[0,0,-.4],[2.6,0,.5],[-1.4,0,-.3],[3.4,0,.7],[-.8,0,.2]];
+    var start=[[-9,-2,-3],[11,1,2.5],[-13,0,-2],[10,2,3],[-7,3,-1.5]];
+    var strips=[];
+    for(k=0;k<N;k++){
+      var st=document.createElement('div'); st.className='st';
+      var pa=document.createElement('div'); pa.className='pa';
+      var im=document.createElement('img'); im.src=src; im.alt=''; im.decoding='async'; im.setAttribute('aria-hidden','true');
+      st.style.setProperty('--ip',poly(tops[k],tops[k+1]));
+      st.style.setProperty('--pp',poly(grow(tops[k],-1),grow(tops[k+1],1)));
+      st.appendChild(pa); st.appendChild(im); torn.appendChild(st); strips.push(st);
+    }
+    function put(sets,extra){ strips.forEach(function(st,i){ var s=sets[i], e=extra?extra[i]:0; st.style.setProperty('--x',(s[0]+e)+'%'); st.style.setProperty('--y',s[1]+'%'); st.style.setProperty('--a',s[2]+'deg'); }); }
+    var bk=torn.querySelectorAll('.torn-bk'); [].forEach.call(bk,function(b){ b.style.setProperty('--cp',poly(edge(0,3,4),edge(100,3,4))); });
+    if(reduce){ put(rest); } else { put(start); }
+    var settle=function(){ sl.classList.add('in'); put(rest); };
+    if(reduce){ sl.classList.add('in'); } else { requestAnimationFrame(function(){ setTimeout(settle,180); }); }
+    /* the strips drift apart a little with the pointer, each by its own amount */
+    if(!reduce && matchMedia('(pointer:fine)').matches){
+      var amt=[.8,-1.6,1.2,-2,1], raf=0, mx=0;
+      sl.addEventListener('pointermove',function(e){ mx=(e.clientX/innerWidth-.5)*2; if(!raf) raf=requestAnimationFrame(function(){ raf=0; put(rest,amt.map(function(a){return a*mx;})); }); });
+      sl.addEventListener('pointerleave',function(){ put(rest); });
+    }
+  } else if(sl){ sl.classList.add('in'); }
+  [].forEach.call(document.querySelectorAll('.tk-b[aria-controls]'),function(b){
+    b.addEventListener('click',function(){ var d=document.getElementById(b.getAttribute('aria-controls')), open=b.getAttribute('aria-expanded')==='true'; b.setAttribute('aria-expanded',String(!open)); d.hidden=open; });
+  });
+})();
+</script>
 </body>
 </html>
