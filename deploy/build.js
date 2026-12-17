@@ -1,10 +1,10 @@
 // Builds riotaverner.com into ./public (17 Dec 2026)
 // Copies every file in the current production deployment's /manifest.txt exactly as served, applies the tested
-// changes in patches.json (EDB phone screenshots, the new Camilo Villegas Suarez case study) and adds the new
-// images, each checked against its checksum.
+// changes in patches.json (Camilo case study: Pieces as the big live frame, clothes in the hero) and replaces
+// the Camilo images, each checked against its checksum.
 // If anything fails, the build stops and the live site stays as it was.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
-const OLD = "https://rio-taverner-gv5s6ayso-rio-efba.vercel.app/";
+const OLD = "https://rio-taverner-r9f32xfst-rio-efba.vercel.app/";
 const DROP = [];
 const OUT = path.join(__dirname, "public");
 const put = (rel, buf) => { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, buf); };
@@ -16,7 +16,7 @@ async function get(url, tries = 4) {
 }
 (async () => {
   const list = (await get(OLD + "manifest.txt")).toString().split("\n").map(s => s.trim()).filter(s => s && s !== "manifest.txt");
-  if (list.length !== 352) throw new Error("manifest looks wrong: " + list.length + " files");
+  if (list.length !== 369) throw new Error("manifest looks wrong: " + list.length + " files");
   for (const f of DROP) if (!list.includes(f)) throw new Error("not in manifest: " + f);
   const keep = list.filter(f => !DROP.includes(f));
   let i = 0, done = 0;
