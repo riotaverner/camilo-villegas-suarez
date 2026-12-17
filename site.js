@@ -128,9 +128,14 @@
     })();
 
     /* Hover: the piece steps forward; only its nearest neighbours make a little room. */
+    var redT = null;
     var TONES = { hoodie: ['#18233A', 1], track: ['#C99A2E', 0], jblack: ['#AEBBCB', 0], caps: ['#4A0404', 1], jindigo: ['#D2A63A', 0], scarf: ['#141312', 1], jblue: ['#6B0F12', 1] }, tinted = -2;
     function tint(i) {
-      if (!mobile) sec.style.setProperty('--rx', i >= 0 ? Math.round(gs[i].x + gs[i].w / 2 - scroller.scrollLeft - Math.min(420, Math.max(220, W * 0.25)) / 2 - (parseFloat(sec.style.getPropertyValue('--wx')) || 0) * 0.25) + 'px' : '14vw');   /* the red block slides in behind the piece you are on */
+      if (!mobile) {   /* a short wait before the block goes home, so slipping between two pieces (or a piece swinging under a still cursor) doesn't send it flying back and forth */
+        clearTimeout(redT);
+        var rx = i >= 0 ? Math.round(gs[i].x + gs[i].w / 2 - scroller.scrollLeft - Math.min(420, Math.max(220, W * 0.25)) / 2 - (parseFloat(sec.style.getPropertyValue('--wx')) || 0) * 0.25) + 'px' : '14vw';
+        if (i >= 0) sec.style.setProperty('--rx', rx); else redT = setTimeout(function () { sec.style.setProperty('--rx', rx); }, 1400);
+      }   /* the red block slides in behind the piece you are on */
       return;
       if (i === tinted) return; tinted = i;
       if (i < 0) { sec.classList.remove('dark'); sec.style.removeProperty('--bg'); return; }
