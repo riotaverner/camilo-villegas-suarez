@@ -197,7 +197,7 @@
       var r = (getComputedStyle(card).getPropertyValue('--r') || '4/5').split('/'), ratio = (+r[0] || 4) / (+r[1] || 5);
       function btn(src, alt, isHang, crop) {
         var b = document.createElement('button'); b.type = 'button'; if (isHang) b.className = 'hang';
-        b.setAttribute('aria-pressed', isHang ? 'true' : 'false'); b.setAttribute('aria-label', isHang ? 'AI-assisted render of the piece on a hanger' : 'Photograph: ' + alt);
+        b.setAttribute('aria-pressed', isHang ? 'true' : 'false'); b.setAttribute('aria-label', isHang ? 'The piece on its hanger' : 'Photograph: ' + alt);
         var im = document.createElement('img'); im.src = src; im.alt = ''; if (crop) im.style.cssText = crop; b.appendChild(im);
         b.addEventListener('click', function () {
           if (mobile) return;
