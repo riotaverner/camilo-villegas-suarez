@@ -277,5 +277,8 @@ assert D['es','reviews'].count('</a></p>')
 i=D['es','reviews'].index('class="rv-score"'); j=D['es','reviews'].index('</p>',i); D['es','reviews']=D['es','reviews'][:j]+'<br>Reseñas traducidas del inglés.'+D['es','reviews'][j:]
 for k in D:
     if k[0]=='es': D[k]=re.sub('(?i)© 2026 el antídoto','© 2026 The Antidote',D[k]).replace('Reserva The Antidote</h','Reserva The\u00a0Antidote</h').replace(' a. m.','\u00a0a.\u00a0m.').replace(' p. m.','\u00a0p.\u00a0m.')
+for l in ('en','es'):
+    a='/assets/img/af1264a084-1536.webp 1536w'; assert a in D[l,'huatulco']
+    D[l,'huatulco']=D[l,'huatulco'].replace(a,a+', /assets/img/af1264a084u-2048.webp 2048w, /assets/img/af1264a084u-3072.webp 3072w')
 for k,t in D.items():
     open(S+path(*k),'w').write(t)
