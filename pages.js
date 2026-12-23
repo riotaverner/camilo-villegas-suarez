@@ -161,7 +161,7 @@
     window.addEventListener('pointermove', function (e) { if (!down) return; var d = e.clientX - x0; moved = Math.max(moved, Math.abs(d)); if (moved > 4) { strip.classList.add('drag'); strip.scrollLeft = s0 - d; } });
     window.addEventListener('pointerup', function () { down = false; strip.classList.remove('drag'); });
     strip.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') strip.scrollBy({ left: 420, behavior: 'smooth' }); else if (e.key === 'ArrowLeft') strip.scrollBy({ left: -420, behavior: 'smooth' }); });
-    var frs = $$('.fr', strip), view = window.Viewer(frs.map(function (f) { var im = $('img', f); return { src: f.dataset.full, w: im.getAttribute('width'), h: im.getAttribute('height'), alt: im.alt, no: $('.fnum', f).textContent, cap: 'Metro shoot, Madrid' }; }));
+    var frs = $$('.fr', strip), view = window.Viewer(frs.map(function (f) { var im = $('img', f); return { src: f.dataset.full, w: im.getAttribute('width'), h: im.getAttribute('height'), alt: im.alt, no: $('.fnum', f).textContent, cap: 'Metro and street shoot, Madrid' }; }));
     frs.forEach(function (f, i) { f.addEventListener('click', function () { if (moved > 4) return; view.open(i); }); });
     /* the red block follows the film you point at */
     var fr = $('#filmRed');

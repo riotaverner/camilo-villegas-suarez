@@ -756,6 +756,8 @@ html:not(.js) .typed .ch{opacity:1}
   .cam.wide{width:150vw;align-self:flex-start;margin-left:-6vw;transform:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))}
   .cam.wide:hover{transform:none}
   .cam.wide .hud{font-size:13px}
+}
+@media (max-width:640px),(pointer:coarse){
   .cam .hot{display:none}
   .camrow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0 var(--pad)}
   .camrow button{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#d8d4c9,#a9a59a);color:#1A1918;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 3px 8px rgba(0,0,0,.45)}
@@ -764,4 +766,5 @@ html:not(.js) .typed .ch{opacity:1}
   .camrow .sh{width:68px;height:68px}
   .camrow .sh i{width:50px;height:50px;border-radius:50%;background:var(--red)}
 }
+@media (min-width:641px) and (pointer:coarse){.camrow{justify-content:center;gap:28px;padding:28px 0 0}}
 @media (prefers-reduced-motion:reduce){.films .redb{display:none}}
