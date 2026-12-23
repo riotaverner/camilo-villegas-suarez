@@ -1,0 +1,25 @@
+{
+ "patches": {
+  "app.js": [
+   [
+    "<img src=\"https://www.taodigital.dev/img/hero-portfolio.webp\" alt=\"\" loading=\"lazy\"><span class=\"cv-sh\"></span><img class=\"cv-logo tao-l\" src=\"https://www.taodigital.dev/img/tao-logo.svg\" alt=\"TAO\">",
+    "<img src=\"/tao-process/cover-sites.webp\" alt=\"\" loading=\"lazy\">"
+   ],
+   [
+    "<img src=\"/camilo/cover-1016.webp\" alt=\"\" loading=\"lazy\"><span class=\"cv-sh\"></span><img class=\"cv-logo cvs-l\" src=\"/camilo/wordmark.svg\"",
+    "<img src=\"/camilo/cover-light.webp\" alt=\"\" loading=\"lazy\"><img class=\"cv-logo cvs-l\" style=\"filter:brightness(0) opacity(.9)\" src=\"/camilo/wordmark.svg\""
+   ]
+  ]
+ },
+ "derive": {},
+ "fetch": {
+  "tao-process/cover-sites.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/1582c863e395d8f66ff6634bf5bf524ca91e85ee/covers-deploy/tao-cover.webp",
+   "0cf0b1f0f961119d797ff14849fb1771ccbb6b56"
+  ],
+  "camilo/cover-light.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/1582c863e395d8f66ff6634bf5bf524ca91e85ee/covers-deploy/camilo-cover.webp",
+   "88f5a77fced87b2b113054507988063b80b05bdb"
+  ]
+ }
+}
