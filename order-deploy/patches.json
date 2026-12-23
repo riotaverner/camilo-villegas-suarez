@@ -4,9 +4,30 @@
    [
     "\"tao-digital-marketing\",\"edb-builders\",\"inca-stone\",\"camilo-villegas-suarez\"]}",
     "\"inca-stone\",\"edb-builders\",\"tao-digital-marketing\",\"camilo-villegas-suarez\"]}"
+   ],
+   [
+    "var PFS={\"the-antidote-villa\":\"antidote\",\"llab\":\"llab\",",
+    "var PFS={\"the-antidote-villa\":\"antidote\",\"llab\":\"llab\",\"tao-digital-marketing\":\"tao-home\","
+   ],
+   [
+    "It scales to the card, and resting on the card scrolls it down to its first section.",
+    "It scales to the card; the hover scroll is the same .pfs strip as every other cover."
+   ],
+   [
+    "var im=f.parentNode,a=im.parentNode,go=function(h){try{f.contentWindow.location.replace(\"https://www.taodigital.dev/\"+h)}catch(x){}};",
+    "var im=f.parentNode;"
+   ],
+   [
+    "f.classList.add(\"on\")});\n a.addEventListener(\"pointerenter\",function(){if(f.classList.contains(\"on\"))go(\"#what-we-do\")});\n a.addEventListener(\"pointerleave\",function(){if(f.classList.contains(\"on\"))go(\"#\")})}",
+    "f.classList.add(\"on\")})}"
    ]
   ]
  },
  "derive": {},
- "fetch": {}
+ "fetch": {
+  "opt/pfs-tao-home.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/98560d3faf1485c999da186d98dec1713827162d/order-deploy/pfs-tao-home.webp",
+   "13273dbd163eab5d90936f3d0037082076db8358"
+  ]
+ }
 }
