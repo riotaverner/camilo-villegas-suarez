@@ -1,0 +1,12 @@
+{
+ "patches": {
+  "app.js": [
+   [
+    "\"tao-digital-marketing\",\"edb-builders\",\"inca-stone\",\"camilo-villegas-suarez\"]}",
+    "\"inca-stone\",\"edb-builders\",\"tao-digital-marketing\",\"camilo-villegas-suarez\"]}"
+   ]
+  ]
+ },
+ "derive": {},
+ "fetch": {}
+}
