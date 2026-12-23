@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About & CV — Camilo Villegas Suarez</title>
+<title>About &amp; CV | Camilo Villegas Suarez</title>
 <meta name="description" content="About Camilo Villegas Suarez, a Colombian fashion designer based in Madrid: biography, education, CV and contact.">
+<meta name="theme-color" content="#1A1918">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Camilo Villegas Suarez">
+<meta property="og:title" content="About &amp; CV | Camilo Villegas Suarez">
+<meta property="og:description" content="About Camilo Villegas Suarez, a Colombian fashion designer based in Madrid: biography, education, CV and contact.">
+<meta property="og:url" content="https://camilo-villegas-suarez.vercel.app/about">
+<meta property="og:image" content="https://camilo-villegas-suarez.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%234A0404%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2214%22 fill=%22%23EDEBE6%22 text-anchor=%22middle%22%3E%5BC%5D%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/jacquard-24-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <style>
@@ -46,7 +57,7 @@
 .en{position:absolute;left:0;right:0;top:calc(-1 * clamp(14px,1.5vw,19px));display:flex;justify-content:space-between;font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:9.5px;letter-spacing:.06em;color:#bdb6a2;pointer-events:none}
 .en i{font-style:normal;opacity:.7}
 .cs-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:12px 2px 0;font-size:13px;font-weight:500;color:#3c3a37;min-height:1.4em}
-.cs-cap b{font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:700;color:var(--red);margin-right:8px}
+.cs-cap b{font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;font-weight:700;color:var(--redt);margin-right:8px}
 .cs-cap span:last-child{color:var(--dim)}
 /* grease pencil */
 .gp{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible}
@@ -56,27 +67,18 @@
 /* loupe */
 .lp{position:fixed;left:0;top:0;z-index:20;width:170px;height:170px;border-radius:50%;pointer-events:none;background-repeat:no-repeat;background-color:#111;box-shadow:0 0 0 6px rgba(20,18,16,.92),0 0 0 7px rgba(255,255,255,.25),0 18px 40px rgba(0,0,0,.45);opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .2s ease,transform .25s var(--ease)}
 .lp.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-/* a frame, printed big */
-.lb{position:fixed;inset:0;z-index:50;background:rgba(14,13,12,.94);display:grid;grid-template-rows:1fr auto;padding:clamp(16px,3vw,40px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
-.lb.open{opacity:1;visibility:visible;transition:opacity .3s ease}
-.lb img{justify-self:center;align-self:center;max-width:100%;max-height:calc(100svh - 140px);width:auto;height:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#E9E6DF;font-size:14px;padding-top:14px}
-.lb-bar b{font-family:'Archivo Num',Archivo,sans-serif;font-stretch:75%;color:var(--red);margin-right:8px}
-.lb-nav{display:flex;gap:8px}
-.lb button{all:unset;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#E9E6DF;padding:10px 14px;border:1px solid #4a4743}
-.lb button:hover,.lb button:focus-visible{border-color:#E9E6DF}
 
 /* the long version */
-.ab-txt{background:var(--stock);color:var(--black);border-top:1px solid var(--rule);padding:clamp(72px,10vw,140px) 0}
+.ab-txt{background:var(--stock);color:var(--black);border-top:1px solid var(--rule);padding:var(--sec) 0}
 .ab-txt .ab-in{row-gap:28px}
-.ab-txt h2{grid-column:1/6;margin:0;font-size:clamp(40px,4.2vw,68px);line-height:.92;color:var(--black)}
+.ab-txt h2{grid-column:1/6;margin:0;font-size:clamp(46px,5.4vw,104px);line-height:.92;color:var(--black)}
 .ab-cols{grid-column:6/13;columns:2 250px;column-gap:var(--gut);font-size:16px;line-height:1.62;color:#2b2a28}
 .ab-cols p{margin:0 0 1.1em;break-inside:avoid}
 
 /* CV */
-.cv{background:#ECE9E3;color:var(--black);border-top:1px solid var(--rule);padding:clamp(72px,10vw,140px) 0 clamp(60px,8vw,110px)}
+.cv{background:#ECE9E3;color:var(--black);border-top:1px solid var(--rule);padding:var(--sec) 0}
 .cv-head{grid-column:1/13;display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:clamp(28px,4vw,48px)}
-.cv-head h2{margin:0;font-size:clamp(46px,5.4vw,88px);line-height:.9;color:var(--black)}
+.cv-head h2{margin:0;font-size:clamp(46px,5.4vw,104px);line-height:.9;color:var(--black)}
 .cv-head a{font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:5px}
 .cv-head a:hover{color:var(--red)}
 .cv-s{grid-column:1/13;display:grid;grid-template-columns:subgrid;border-top:2px solid var(--black);padding-top:18px}
@@ -95,6 +97,12 @@
 .cv-x h4{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--dim)}
 .cv-x p{margin:0;font-size:15.5px;line-height:1.6;color:#22211f}
 
+.ab-open{margin:14px 0 0;font-size:clamp(17px,1.3vw,22px);line-height:1.5;font-weight:600}
+.ab-links a{display:inline-flex;align-items:center;gap:.3em;min-height:44px}
+.ab-links{row-gap:0;padding-top:8px}
+.cv-head a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:1900px){.ab-h{font-size:clamp(112px,5.6vw,160px)}.ab-bio{font-size:22px}.ab-links,.ab-cols,.cv-r,.cv-d,.cv-x p{font-size:19px}.cv-t h4{font-size:25px}.cs-cap,.cs-sub,.cs-top,.cv-y,.cv-x h4,.ab-lab{font-size:16px}.en{font-size:12px}}
+
 /* arrival */
 .js .ab-l>*,.js .cs{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform 1s var(--ease)}
 .ab-hero.in .ab-l>*,.ab-hero.in .cs{opacity:1;transform:none}
@@ -109,17 +117,19 @@
 }
 @media (max-width:560px){
  .cs{margin-left:calc(var(--pad) * -.5);margin-right:calc(var(--pad) * -.5);padding:10px 10px 8px}
- .cs-top{font-size:10px}
+ .cs-top{font-size:12px}
+ .ab-links{display:grid;grid-template-columns:1fr 1fr}
  .en{font-size:8px}
  .cv-x{grid-template-columns:1fr}
  .cv-r span{display:block;margin:2px 0 0}
  .cv-head{flex-direction:column;align-items:flex-start}
 }
-@media (prefers-reduced-motion:reduce){.js .ab-l>*,.js .cs,.gp .ring,.lp,.lb{transition:none!important}.js .ab-l>*,.js .cs{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .ab-l>*,.js .cs,.gp .ring,.lp{transition:none!important}.js .ab-l>*,.js .cs{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="shared.css">
 </head>
 <body>
-<header><nav class="wrap" aria-label="Main"><a class="brand" href="home.html">Camilo Villegas Suarez</a><div class="links"><a href="liminal-threads.html">Liminal Threads</a><a href="index.html">Pieces</a><a href="editorial.html">Editorial</a><a href="about.html" aria-current="page">About &amp; CV</a></div></nav></header>
+<header><nav class="wrap" aria-label="Main"><a class="brand" href="./">Camilo Villegas Suarez</a><div class="links"><a href="liminal-threads.html">Liminal Threads</a><a href="pieces.html">Pieces</a><a href="editorial.html">Editorial</a><a href="about.html" aria-current="page">About &amp; CV</a></div></nav></header>
 <main class="ab">
 <section class="ab-hero" aria-labelledby="ab-h">
 <div class="wrap ab-in">
@@ -127,11 +137,12 @@
 <div><p class="ab-lab">About &amp; CV</p>
 <h1 class="jq ab-h" id="ab-h"><span>Between discard</span><span>and renewal</span></h1></div>
 <div><p class="ab-bio">Camilo Villegas Suarez is a Colombian fashion designer in Madrid. He takes second-hand clothes apart and builds them back as one-of-one pieces, then styles and models them himself.</p>
+<p class="ab-open">Open to internship and job opportunities.</p>
 <ul class="ab-links"><li><a class="pdf" href="cv/camilo-villegas-suarez-cv.pdf" download>Download CV</a></li><li><a href="mailto:camilovillegas777@gmail.com">Email</a></li><li><a href="https://www.instagram.com/camilovillegassuarez/">Instagram</a></li><li><a href="https://www.linkedin.com/in/camilovillegassuarez/">LinkedIn</a></li></ul></div>
 </div>
 <figure class="cs" aria-label="Contact sheet: sixteen frames of Camilo">
 <figcaption class="cs-top"><span>Contact sheet</span><span>Madrid</span><span>16 frames</span></figcaption>
-<ol class="cst" start="1"><li><button type="button" class="csf" data-i="0" data-full="img/fe065286a841053294a3f183d05f49d7.webp" data-w="1002" data-h="1500" data-cap="Metro shoot, Madrid" aria-label="Frame 1: Camilo in a red and black racing jacket, tie and bandana beside a Metro sign"><img src="img/cs/f01.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">1<i>1A</i></span></li><li><button type="button" class="csf" data-i="1" data-full="img/77b0c9c5b5fe24ae8c53159a6001bf7f.webp" data-w="1100" data-h="1436" data-cap="Yellow facade, Madrid" aria-label="Frame 2: Camilo in a black cardigan, tie and wide beige trousers against a sunlit yellow facade"><img src="img/cs/f02.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">2<i>2A</i></span></li><li><button type="button" class="csf" data-i="2" data-full="img/1102b7d610e05e6a568bcc57668eba8b.webp" data-w="1000" data-h="1500" data-cap="Crossing, track trousers" aria-label="Frame 3: Camilo crossing a zebra crossing in black track trousers with red side panels"><img src="img/cs/f03.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">3<i>3A</i></span></li><li><button type="button" class="csf" data-i="3" data-full="img/2e1e9f3ae87f67a2c09e7af22d284610.webp" data-w="987" data-h="1500" data-cap="Metro stairs" aria-label="Frame 4: Camilo sitting on Metro stairs, head down, in the racing jacket and wide jeans"><img src="img/cs/f04.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">4<i>4A</i></span></li><li><button type="button" class="csf" data-i="4" data-full="img/3881f454b18fa9bb2dcbaefc3e6cb8fb.webp" data-w="1050" data-h="1400" data-cap="On the Metro" aria-label="Frame 5: Camilo standing in a Metro carriage while a photographer shoots"><img src="img/cs/f05.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">5<i>5A</i></span></li></ol><ol class="cst" start="6"><li><button type="button" class="csf" data-i="5" data-full="img/6b93b75a797e812cc4764560f1cdcc58.webp" data-w="1028" data-h="1500" data-cap="Neon corner" aria-label="Frame 6: Camilo on a phone call outside a shop lit in red neon at night"><img src="img/cs/f06.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">6<i>6A</i></span></li><li><button type="button" class="csf" data-i="6" data-full="img/d76761b166657bcfea77369acd743c03.webp" data-w="900" data-h="1600" data-cap="With the dog" aria-label="Frame 7: Camilo in a checked shirt and white trousers walking a dog in the sun"><img src="img/cs/f07.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">7<i>7A</i></span></li><li><button type="button" class="csf" data-i="7" data-full="img/124eff1a55996eff8dd2a07a292850a4.webp" data-w="1100" data-h="1467" data-cap="Glass building" aria-label="Frame 8: Camilo leaning on a railing outside a glass building, drinking a coffee"><img src="img/cs/f09.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">8<i>8A</i></span></li><li><button type="button" class="csf" data-i="8" data-full="img/17fdd705796a201a287762002a60a88b.webp" data-w="1100" data-h="1375" data-cap="Red Slash Hoodie" aria-label="Frame 9: Camilo crossing a Madrid street in the Red Slash Hoodie"><img src="img/cs/f10.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">9<i>9A</i></span></li><li><button type="button" class="csf" data-i="9" data-full="img/29aa64d9787c4b6683bac8eb2a19c518.webp" data-w="1016" data-h="1500" data-cap="Metro platform" aria-label="Frame 10: Camilo on a Metro platform as a train blurs past"><img src="img/cs/f11.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">10<i>10A</i></span></li></ol><p class="cs-sub">Stills from <em>Camilo</em>, a short film by Dara Akomolafe</p><ol class="cst cine" start="11"><li><button type="button" class="csf dk" data-i="10" data-full="img/cs/c1.webp" data-w="1280" data-h="720" data-cap="Film still: Night walk" aria-label="Frame 11: Camilo walking down a street at night in headphones and a camouflage beanie"><img src="img/cs/c1.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">11<i>11A</i></span></li><li><button type="button" class="csf" data-i="11" data-full="img/cs/c2.webp" data-w="1280" data-h="720" data-cap="Film still: Metro station" aria-label="Frame 12: Camilo in headphones and a pink wool jacket, looking back in a Metro station"><img src="img/cs/c2.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">12<i>12A</i></span></li><li><button type="button" class="csf" data-i="12" data-full="img/cs/c3.webp" data-w="1280" data-h="720" data-cap="Film still: Carriage" aria-label="Frame 13: Camilo in a Metro carriage, a man in a balaclava standing behind him"><img src="img/cs/c3.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">13<i>13A</i></span></li></ol><ol class="cst cine" start="14"><li><button type="button" class="csf" data-i="13" data-full="img/cs/c4.webp" data-w="1280" data-h="720" data-cap="Film still: Carriage, standing" aria-label="Frame 14: Camilo standing in a Metro carriage with a crossbody bag, the man in the balaclava behind"><img src="img/cs/c4.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">14<i>14A</i></span></li><li><button type="button" class="csf dk" data-i="14" data-full="img/cs/c5.webp" data-w="1280" data-h="720" data-cap="Film still: Close up" aria-label="Frame 15: Camilo in close up at night, headphones on, looking straight into the camera"><img src="img/cs/c5.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">15<i>15A</i></span></li><li><button type="button" class="csf" data-i="15" data-full="img/cs/c6.webp" data-w="1280" data-h="720" data-cap="Film still: Headphones" aria-label="Frame 16: Close profile of Camilo in a camouflage beanie and headphones"><img src="img/cs/c6.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">16<i>16A</i></span></li></ol>
+<ol class="cst" start="1"><li><button type="button" class="csf" data-i="0" data-full="img/fe065286a841053294a3f183d05f49d7.webp" data-w="1002" data-h="1500" data-cap="Metro shoot, Madrid" aria-label="Frame 1: Camilo in a red and black racing jacket, tie and bandana beside a Metro sign"><img src="img/cs/f01.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">1<i>1A</i></span></li><li><button type="button" class="csf" data-i="1" data-full="img/77b0c9c5b5fe24ae8c53159a6001bf7f.webp" data-w="1100" data-h="1436" data-cap="Yellow facade, Madrid" aria-label="Frame 2: Camilo in a black cardigan, tie and wide beige trousers against a sunlit yellow facade"><img src="img/cs/f02.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">2<i>2A</i></span></li><li><button type="button" class="csf" data-i="2" data-full="img/1102b7d610e05e6a568bcc57668eba8b.webp" data-w="1000" data-h="1500" data-cap="Crossing, track trousers" aria-label="Frame 3: Camilo crossing a zebra crossing in black track trousers with red side panels"><img src="img/cs/f03.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">3<i>3A</i></span></li><li><button type="button" class="csf" data-i="3" data-full="img/2e1e9f3ae87f67a2c09e7af22d284610.webp" data-w="987" data-h="1500" data-cap="Metro stairs" aria-label="Frame 4: Camilo sitting on Metro stairs, head down, in the racing jacket and wide jeans"><img src="img/cs/f04.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">4<i>4A</i></span></li><li><button type="button" class="csf" data-i="4" data-full="img/3881f454b18fa9bb2dcbaefc3e6cb8fb.webp" data-w="1050" data-h="1400" data-cap="On the Metro" aria-label="Frame 5: Camilo standing in a Metro carriage while a photographer shoots"><img src="img/cs/f05.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">5<i>5A</i></span></li></ol><ol class="cst" start="6"><li><button type="button" class="csf" data-i="5" data-full="img/6b93b75a797e812cc4764560f1cdcc58.webp" data-w="1028" data-h="1500" data-cap="Neon corner" aria-label="Frame 6: Camilo on a phone call outside a shop lit in red neon at night"><img src="img/cs/f06.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">6<i>6A</i></span></li><li><button type="button" class="csf" data-i="6" data-full="img/d76761b166657bcfea77369acd743c03.webp" data-w="900" data-h="1600" data-cap="With the dog" aria-label="Frame 7: Camilo in a checked shirt and pale grey wide-leg sweatpants walking a dog in the sun"><img src="img/cs/f07.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">7<i>7A</i></span></li><li><button type="button" class="csf" data-i="7" data-full="img/124eff1a55996eff8dd2a07a292850a4.webp" data-w="1100" data-h="1467" data-cap="Glass building" aria-label="Frame 8: Camilo leaning on a railing outside a glass building, drinking a coffee"><img src="img/cs/f09.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">8<i>8A</i></span></li><li><button type="button" class="csf" data-i="8" data-full="img/17fdd705796a201a287762002a60a88b.webp" data-w="1100" data-h="1375" data-cap="Red Slash Hoodie" aria-label="Frame 9: Camilo crossing a Madrid street in the Red Slash Hoodie"><img src="img/cs/f10.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">9<i>9A</i></span></li><li><button type="button" class="csf" data-i="9" data-full="img/29aa64d9787c4b6683bac8eb2a19c518.webp" data-w="1016" data-h="1500" data-cap="Metro platform" aria-label="Frame 10: Camilo on a Metro platform as a train blurs past"><img src="img/cs/f11.webp" width="640" height="640" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">10<i>10A</i></span></li></ol><p class="cs-sub">Stills from <em>Camilo</em>, a short film by Dara Akomolafe</p><ol class="cst cine" start="11"><li><button type="button" class="csf dk" data-i="10" data-full="img/cs/c1.webp" data-w="1280" data-h="720" data-cap="Film still: Night walk" aria-label="Frame 11: Camilo walking down a street at night in headphones and a camouflage beanie"><img src="img/cs/c1.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">11<i>11A</i></span></li><li><button type="button" class="csf" data-i="11" data-full="img/cs/c2.webp" data-w="1280" data-h="720" data-cap="Film still: Metro station" aria-label="Frame 12: Camilo in headphones and a pink wool jacket, looking back in a Metro station"><img src="img/cs/c2.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">12<i>12A</i></span></li><li><button type="button" class="csf" data-i="12" data-full="img/cs/c3.webp" data-w="1280" data-h="720" data-cap="Film still: Carriage" aria-label="Frame 13: Camilo in a Metro carriage, a man in a balaclava standing behind him"><img src="img/cs/c3.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">13<i>13A</i></span></li></ol><ol class="cst cine" start="14"><li><button type="button" class="csf" data-i="13" data-full="img/cs/c4.webp" data-w="1280" data-h="720" data-cap="Film still: Carriage, standing" aria-label="Frame 14: Camilo standing in a Metro carriage with a crossbody bag, the man in the balaclava behind"><img src="img/cs/c4.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">14<i>14A</i></span></li><li><button type="button" class="csf dk" data-i="14" data-full="img/cs/c5.webp" data-w="1280" data-h="720" data-cap="Film still: Close up" aria-label="Frame 15: Camilo in close up at night, headphones on, looking straight into the camera"><img src="img/cs/c5.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">15<i>15A</i></span></li><li><button type="button" class="csf" data-i="15" data-full="img/cs/c6.webp" data-w="1280" data-h="720" data-cap="Film still: Headphones" aria-label="Frame 16: Close profile of Camilo in a camouflage beanie and headphones"><img src="img/cs/c6.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></button><span class="en" aria-hidden="true">16<i>16A</i></span></li></ol>
 <svg class="gp" aria-hidden="true" focusable="false"></svg>
 <p class="cs-cap" aria-live="polite"></p>
 </figure>
@@ -145,7 +156,7 @@
 <p>I’m Camilo Villegas Suarez, a Colombian fashion and comprehensive designer. I studied a Bachelor in Design at IE University’s School of Architecture &amp; Design and a Master in Fashion Design at Universidad Europea.</p>
 <p>My practice is built on upcycling. I treat second-hand garments as raw material and leave their histories visible: exposed seams, inverted panels, original pockets and stitching lines.</p>
 <p>Because I also style and model, I think about clothes the whole way through, from the cutting table to the body to the photograph.</p>
-<p>I bring fashion, product, graphic, branding, packaging and digital fabrication together to take every project from concept to finished piece. I’m open to internship and job opportunities.</p>
+<p>I bring fashion, product, graphic, branding, packaging and digital fabrication together to take every project from concept to finished piece.</p>
 </div>
 </div></section>
 
@@ -169,10 +180,10 @@
 <li><a href="https://www.instagram.com/camilovillegassuarez/">Instagram @camilovillegassuarez ↗</a></li>
 <li><a href="https://www.linkedin.com/in/camilovillegassuarez/">LinkedIn ↗</a></li>
 </ul>
-<p class="lab fine">© 2026 Camilo Villegas Suarez. Design, styling, modeling.</p>
+<p class="lab fine">© 2026 Camilo Villegas Suarez. Design, styling, modelling.</p>
 </div></section>
-<footer class="wrap pfoot"><a href="editorial.html">← Editorial</a><a href="home.html">Next: Home →</a></footer>
-</main><script src="pages.js"></script>
+<footer class="wrap pfoot"><nav class="pf-n" aria-label="Previous and next page"><a href="editorial.html">← Editorial</a><a href="./">Next: Home →</a></nav></footer>
+</main><script src="viewer.js"></script><script src="pages.js"></script>
 <script>
 /* About: the contact sheet. A red grease-pencil ring marks the pick; hovering shows a frame in colour under a loupe; a click prints it big. */
 (function(){
@@ -207,17 +218,8 @@
     });
   }
   /* print it big */
-  var lb=document.createElement('div'); lb.className='lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Frame');
-  lb.innerHTML='<img alt=""><div class="lb-bar"><p class="lb-c"></p><div class="lb-nav"><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button><button type="button" data-x>Close</button></div></div>';
-  document.body.appendChild(lb);
-  var lbi=lb.querySelector('img'), lbc=lb.querySelector('.lb-c'), cur=0, back=null;
-  function show(i){ cur=(i+fr.length)%fr.length; var f=fr[cur]; lbi.src=f.dataset.full; lbi.width=f.dataset.w; lbi.height=f.dataset.h; lbi.alt=f.getAttribute('aria-label').replace(/^Frame \d+: /,''); lbc.innerHTML='<b>'+(cur+1)+'</b>'+f.dataset.cap; mark(cur,false); }
-  function open(i){ back=document.activeElement; show(i); lb.classList.add('open'); document.documentElement.style.overflow='hidden'; lb.querySelector('[data-x]').focus(); }
-  var kb=false; addEventListener('keydown',function(){ kb=true; }); addEventListener('pointerdown',function(){ kb=false; });
-  function close(){ lb.classList.remove('open'); document.documentElement.style.overflow=''; if(back&&kb) back.focus({preventScroll:true}); else if(back&&back.blur) back.blur(); }
-  fr.forEach(function(f,i){ f.addEventListener('click',function(){ lp.classList.remove('on'); open(i); }); });
-  lb.addEventListener('click',function(e){ var t=e.target; if(t.dataset.d) show(cur+(+t.dataset.d)); else if(t.hasAttribute('data-x')||t===lb) close(); });
-  document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open')) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') show(cur+1); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='Tab'){ var b=[].slice.call(lb.querySelectorAll('button')), a=document.activeElement, k=b.indexOf(a); if(e.shiftKey&&k<=0){ e.preventDefault(); b[b.length-1].focus(); } else if(!e.shiftKey&&k===b.length-1){ e.preventDefault(); b[0].focus(); } } });
+  var view=window.Viewer(fr.map(function(f,i){ return {src:f.dataset.full,w:f.dataset.w,h:f.dataset.h,alt:f.getAttribute('aria-label').replace(/^Frame \d+: /,''),no:i+1,cap:f.dataset.cap}; }),{onshow:function(i){ mark(i,false); }});
+  fr.forEach(function(f,i){ f.addEventListener('click',function(){ lp.classList.remove('on'); view.open(i); }); });
   function start(){ hero.classList.add('in'); setTimeout(function(){ mark(0,true); }, reduce?0:650); }
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ requestAnimationFrame(start); }); else start();
   var t; addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(function(){ mark(pick,false); },150); });

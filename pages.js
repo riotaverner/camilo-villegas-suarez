@@ -6,6 +6,9 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   requestAnimationFrame(function () { html.classList.add('go'); });
 
+  /* very wide screens: the wall of tiny type needs more words to fill its columns */
+  if (window.innerWidth > 1900) $$('.micro').forEach(function (m) { m.textContent += ' ' + m.textContent; });
+
   /* things arrive as they enter the screen; photographs develop from photocopy to colour */
   var seen = $$('.rv, .dev, .fr');
   if (reduce || !('IntersectionObserver' in window)) seen.forEach(function (e) { e.classList.add('in'); });
@@ -64,7 +67,7 @@
         ri = (ri + 1) % roles.length; role.textContent = roles[ri];
         role.classList.remove('out'); role.classList.add('pre'); void role.offsetWidth; role.classList.remove('pre');
       }, 380);
-    }, 2200);
+    }, 3200);
   }
 
   /* Editorial: a loupe over the proof print */
@@ -118,7 +121,7 @@
       var b = tabs[i], t = +b.dataset.t, r = +b.dataset.r, n = +b.dataset.n;
       tabs.forEach(function (o, j) { o.setAttribute('aria-selected', j === i ? 'true' : 'false'); o.tabIndex = j === i ? 0 : -1; });
       cols.forEach(function (c, j) { c.classList.toggle('on', j === i); });
-      $('#aNo').textContent = 'Prototype 0' + (i + 1); $('#aName').textContent = b.dataset.name;
+      $('#aNo').textContent = 'Prototype 0' + (i + 1); $('#aName').textContent = b.dataset.name; $('#aMade').textContent = b.dataset.made;
       var live = document.querySelector('.lta-bin.live');
       if (!live) { count(tot, last, t, 800); $('#aR').style.width = (r / t * 100) + '%'; $('#aN').style.width = (n / t * 100) + '%'; }
       last = t;
@@ -133,8 +136,13 @@
       }
       if (focus) b.focus();
     }
+    /* on a phone the result sits below the rail: bring it up so the pick is seen to do something */
+    function reveal() {
+      if (window.innerWidth > 760) return; var gr = $('.lta-grid'), y = gr.getBoundingClientRect().top;
+      if (y > window.innerHeight * .45) window.scrollBy({ top: y - window.innerHeight * .18, behavior: reduce ? 'auto' : 'smooth' });
+    }
     tabs.forEach(function (b, i) {
-      b.addEventListener('click', function () { pick(i); });
+      b.addEventListener('click', function () { pick(i); reveal(); });
       b.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight') pick((i + 1) % tabs.length, true); else if (e.key === 'ArrowLeft') pick((i + tabs.length - 1) % tabs.length, true);
       });
@@ -153,17 +161,15 @@
     window.addEventListener('pointermove', function (e) { if (!down) return; var d = e.clientX - x0; moved = Math.max(moved, Math.abs(d)); if (moved > 4) { strip.classList.add('drag'); strip.scrollLeft = s0 - d; } });
     window.addEventListener('pointerup', function () { down = false; strip.classList.remove('drag'); });
     strip.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') strip.scrollBy({ left: 420, behavior: 'smooth' }); else if (e.key === 'ArrowLeft') strip.scrollBy({ left: -420, behavior: 'smooth' }); });
-    var lb = $('#lb'), lbi = $('#lbi'), opener = null;
-    function shut() { lb.hidden = true; if (opener) opener.focus(); }
-    $$('.fr', strip).forEach(function (f) {
-      f.addEventListener('click', function () { if (moved > 4) return; opener = f; lbi.src = f.dataset.full; lbi.alt = $('img', f).alt; lb.hidden = false; $('#lbx').focus(); });
-    });
-    lb.addEventListener('click', shut);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) shut(); });
+    var frs = $$('.fr', strip), view = window.Viewer(frs.map(function (f) { var im = $('img', f); return { src: f.dataset.full, w: im.getAttribute('width'), h: im.getAttribute('height'), alt: im.alt, no: $('.fnum', f).textContent, cap: 'Metro shoot, Madrid' }; }));
+    frs.forEach(function (f, i) { f.addEventListener('click', function () { if (moved > 4) return; view.open(i); }); });
     /* the red block follows the film you point at */
     var fr = $('#filmRed');
     if (fr) $$('.film').forEach(function (a) {
-      function on() { var r = a.getBoundingClientRect(), s = fr.parentNode.getBoundingClientRect(); fr.style.opacity = .9; fr.style.height = (r.height * 0.7) + 'px'; fr.style.transform = 'translate(' + (r.left - s.left + r.width * 0.22) + 'px,' + (r.top - s.top + r.height * 0.15) + 'px)'; }
+      function on() {                                                      /* tucked behind the still, clear of the words */
+        var r = $('figure', a).getBoundingClientRect(), s = fr.parentNode.getBoundingClientRect(), o = 12;
+        fr.style.opacity = .9; fr.style.width = (r.width * .72) + 'px'; fr.style.height = (r.height * .8) + 'px'; fr.style.transform = 'translate(' + (r.left - s.left - o) + 'px,' + (r.top - s.top - o) + 'px)';
+      }
       a.addEventListener('pointerenter', on); a.addEventListener('focus', on);
     });
   }
@@ -174,7 +180,7 @@
   if (cam) {
     var shots = $$('.shot', cam), ci = 0, timer = null, mode = 0, modes = ['AUTO', 'PORTRAIT', 'B&W', 'MOVIE'], rot = 0;
     var cap = $('#camCap'), led = $('#camLed'), fl = $('#camFlash');
-    function press(id) { var b = $(id); if (!b) return; b.classList.add('press'); setTimeout(function () { b.classList.remove('press'); }, 140); }
+    function press(id) { var b = id && $(id); if (!b) return; b.classList.add('press'); setTimeout(function () { b.classList.remove('press'); }, 140); }
     function show(i) {
       ci = (i + shots.length) % shots.length;
       shots.forEach(function (s, k) { s.classList.toggle('on', k === ci); });
@@ -211,10 +217,9 @@
     });
     lcd.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
     lcd.addEventListener('touchend', function (e) { if (sx === null) return; var d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 30) { e.preventDefault(); nav(d < 0 ? 1 : -1); } sx = null; });
-    var now = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
-    $('#camDate').textContent = p(now.getDate()) + '/' + p(now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + p(now.getHours()) + ':' + p(now.getMinutes());
+    [['#mPrev', function () { nav(-1); }], ['#mNext', function () { nav(1); }], ['#mPlay', play], ['#mShoot', shoot], ['#mMode', dial]].forEach(function (m) { $(m[0]).addEventListener('click', m[1]); });
     if (!reduce && 'IntersectionObserver' in window) {                      /* starts flicking through on its own once you reach it */
-      var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (!timer) timer = setInterval(function () { show(ci + 1); }, 2600); cio.disconnect(); } }); }, { threshold: .5 });
+      var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { $$('.shot img', cam).forEach(function (m) { m.loading = 'eager'; }); if (!timer) timer = setInterval(function () { show(ci + 1); }, 2600); cio.disconnect(); } }); }, { threshold: .5 });
       cio.observe(cam);
     }
   }

@@ -39,21 +39,19 @@
         mouse.x = x; mouse.y = y; mouse.on = true; mouse.last = now; wake();
       }, { passive: true });
       document.addEventListener('mouseleave', function () { mouse.on = false; mouse.x = mouse.y = -1e4; release(); });
-      if (!coarse) {
-        window.addEventListener('pointerdown', function (e) {
-          if (!visible || !cl || e.button) return;
-          var x = e.clientX, y = e.clientY - viewOff(), best = -1, bd = 34 * 34;
-          for (var p = 0; p < cl.n; p++) { if (cl.layer[p] < 0) continue; var dx = cl.X[p] - x, dy = cl.Y[p] - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = p; } }
-          if (best >= 0) {
-            grab = best; gox = x - cl.X[best]; goy = y - cl.Y[best]; patch = [];
-            for (var q = 0; q < cl.n; q++) { var ex = cl.X[q] - cl.X[best], ey = cl.Y[q] - cl.Y[best]; if (ex * ex + ey * ey < 48 * 48) patch.push(q); }
-            sec.classList.add('grab'); hint(); wake(); e.preventDefault();
-          }
-        });
-        window.addEventListener('pointerup', release);
-      } else {
-        window.addEventListener('pointerdown', function (e) { if (visible && cl) { gust(e.clientX, e.clientY - viewOff()); hint(); wake(); } });
-      }
+      window.addEventListener('pointerdown', function (e) {
+        if (!visible || !cl || e.button || !e.target.closest || !e.target.closest('.lth')) return;
+        if (e.pointerType === 'touch') { mouse.x = e.clientX; mouse.y = e.clientY - viewOff(); mouse.vx = mouse.vy = 0; mouse.on = true; mouse.last = performance.now(); gust(mouse.x, mouse.y); wake(); }
+        var x = e.clientX, y = e.clientY - viewOff(), best = -1, bd = 34 * 34;
+        for (var p = 0; p < cl.n; p++) { if (cl.layer[p] < 0) continue; var dx = cl.X[p] - x, dy = cl.Y[p] - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = p; } }
+        if (best >= 0) {
+          grab = best; gox = x - cl.X[best]; goy = y - cl.Y[best]; patch = [];
+          for (var q = 0; q < cl.n; q++) { var ex = cl.X[q] - cl.X[best], ey = cl.Y[q] - cl.Y[best]; if (ex * ex + ey * ey < 48 * 48) patch.push(q); }
+          sec.classList.add('grab'); hint(); wake(); e.preventDefault();
+        }
+      });
+      var lift = function (e) { release(); if (e.pointerType === 'touch') { mouse.on = false; mouse.x = mouse.y = -1e4; } };
+      window.addEventListener('pointerup', lift); window.addEventListener('pointercancel', lift);
       var seen = new Map(), io = new IntersectionObserver(function (es) {
         es.forEach(function (en) { seen.set(en.target, en.isIntersecting); });
         visible = false; seen.forEach(function (v) { if (v) visible = true; }); if (visible) wake();
@@ -355,22 +353,21 @@
     }
     // picking and dragging
     function toWorld(e) { var b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; }
-    if (!coarse) {
-      cv.addEventListener('pointerdown', function (e) {
-        var m = toWorld(e); mouse = m;
-        for (var j = list.length - 1; j >= 0; j--) {
-          var c = list[j]; if (c.dying) continue; var best = -1, bd = 20 * 20;
-          for (var p = 0; p < c.n; p++) { var dx = c.X[p] - m.x, dy = c.Y[p] - m.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = p; } }
-          if (best >= 0) {
-            grab = c; gi = best; c.IM[best] = 0; c.sleep = false; list.splice(j, 1); list.push(c); c.floor = (++stack) * .35;
-            cv.setPointerCapture(e.pointerId); bin.classList.add('grab', 'used'); e.preventDefault(); return;
-          }
+    cv.addEventListener('pointerdown', function (e) {
+      var m = toWorld(e); mouse = m;
+      for (var j = list.length - 1; j >= 0; j--) {
+        var c = list[j]; if (c.dying) continue; var best = -1, bd = coarse ? 900 : 400;
+        for (var p = 0; p < c.n; p++) { var dx = c.X[p] - m.x, dy = c.Y[p] - m.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = p; } }
+        if (best >= 0) {
+          grab = c; gi = best; c.IM[best] = 0; c.sleep = false; list.splice(j, 1); list.push(c); c.floor = (++stack) * .35;
+          cv.setPointerCapture(e.pointerId); bin.classList.add('grab', 'used'); e.preventDefault(); return;
         }
-      });
-      cv.addEventListener('pointermove', function (e) { mouse = toWorld(e); });
-      var up = function () { if (grab) { grab.IM[gi] = 1; grab = null; gi = -1; bin.classList.remove('grab'); } };
-      cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-    } else {
+      }
+    });
+    cv.addEventListener('pointermove', function (e) { mouse = toWorld(e); });
+    var up = function () { if (grab) { grab.IM[gi] = 1; grab = null; gi = -1; bin.classList.remove('grab'); } };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    if (coarse) {
       cv.addEventListener('click', function (e) {
         var m = toWorld(e); bin.classList.add('used');
         list.forEach(function (c) { if (c.dying) return; c.sleep = false; c.still = 0;
