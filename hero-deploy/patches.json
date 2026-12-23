@@ -1,0 +1,31 @@
+{
+ "patches": {
+  "app.js": [
+   [
+    "hi:\"/camilo/hero.webp\"",
+    "hi:\"/camilo/hero-light.webp\""
+   ],
+   [
+    "\".ahero:not(.light),.phero.dk\"",
+    "\".ahero:not(.light),.phero.dk:not(.cvs-h)\""
+   ]
+  ],
+  "style.css": [
+   [
+    ".phero.tao-h.mk.cvs-h .in .ph-mark{filter:drop-shadow(0 2px 14px rgba(0,0,0,.5));",
+    ".phero.tao-h.mk.cvs-h .in{color:#2a2926}\n.phero.tao-h.mk.cvs-h .in .ph-mark{filter:brightness(0) opacity(.9);"
+   ],
+   [
+    ".phero.cvs-h .ph-sh{background:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,0) 30%,rgba(10,10,10,0) 50%,rgba(10,10,10,.7))}",
+    ".phero.tao-h.dk.cvs-h{background:#e4e1d9}\n.phero.tao-h.dk.cvs-h .ph-sh{background:none}"
+   ]
+  ]
+ },
+ "derive": {},
+ "fetch": {
+  "camilo/hero-light.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/db0f1215e4eea42d7ded55225d43aa1fe6c4e68a/covers-deploy/camilo-hero.webp",
+   "592134e92ed7f2db15c4f79a3098cb30ea7685b0"
+  ]
+ }
+}
