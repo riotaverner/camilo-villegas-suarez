@@ -1,0 +1,53 @@
+{
+ "patches": {
+  "app.js": [
+   [
+    "shk(u)+(ph?'-m':'')+'.webp?v=5\"",
+    "shk(u)+(ph?'-m':'')+'.webp?v=6\""
+   ],
+   [
+    "\"camilo-villegas-suarez\":3,\"edb-builders\":4}[w.s]||2",
+    "\"camilo-villegas-suarez\":3,\"edb-builders\":5}[w.s]||2"
+   ]
+  ]
+ },
+ "derive": {},
+ "fetch": {
+  "shots/edb-builders-vercel-app-contact-html-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/e19bf9d94daed3f4c13b36e73014c041a238ec82/edb3-deploy/edb-builders-vercel-app-contact-html-m.webp",
+   "8e4b9f71f38d827ab723c7bff3dbea23efc4abae"
+  ],
+  "shots/edb-builders-vercel-app-how-we-work-html-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/e19bf9d94daed3f4c13b36e73014c041a238ec82/edb3-deploy/edb-builders-vercel-app-how-we-work-html-m.webp",
+   "a0719951f4d6d3d126766d5449bc3e4434790543"
+  ],
+  "shots/edb-builders-vercel-app-index-html-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/e19bf9d94daed3f4c13b36e73014c041a238ec82/edb3-deploy/edb-builders-vercel-app-index-html-m.webp",
+   "d76d5db02ad4b083a2dd8bf41a9e6235b7f7e79d"
+  ],
+  "shots/edb-builders-vercel-app-index-html.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/e19bf9d94daed3f4c13b36e73014c041a238ec82/edb3-deploy/edb-builders-vercel-app-index-html.webp",
+   "b215d9784cb14dac09860788ff3862ef4f736638"
+  ],
+  "shots/edb-builders-vercel-app-models-html-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/e19bf9d94daed3f4c13b36e73014c041a238ec82/edb3-deploy/edb-builders-vercel-app-models-html-m.webp",
+   "74c0abead889f569444b0b976054484e823e0bc0"
+  ],
+  "shots/edb-builders-vercel-app-models-html.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/e19bf9d94daed3f4c13b36e73014c041a238ec82/edb3-deploy/edb-builders-vercel-app-models-html.webp",
+   "26a0d6a8e4b5f66829d92144780fbcef2e362403"
+  ],
+  "shots/edb-builders-vercel-app-services-html.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/e19bf9d94daed3f4c13b36e73014c041a238ec82/edb3-deploy/edb-builders-vercel-app-services-html.webp",
+   "a9262115e9fca7ffa021fb8a52cf8d8b74ed51e4"
+  ],
+  "opt/pfs-edb.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/e19bf9d94daed3f4c13b36e73014c041a238ec82/edb3-deploy/pfs-edb.webp",
+   "443029da1e3e1f21cebe595682caa98bd9d7b874"
+  ],
+  "og/edb-builders-site.jpg": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/e19bf9d94daed3f4c13b36e73014c041a238ec82/edb3-deploy/edb-builders-site.jpg",
+   "bc22dec494a8e9fea56de0ea8f92f2f4033b6a60"
+  ]
+ }
+}
