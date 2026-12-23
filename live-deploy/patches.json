@@ -1,0 +1,47 @@
+{
+ "patches": {
+  "app.js": [
+   [
+    "hi:\"/camilo/hero.webp\"",
+    "hi:\"/camilo/hero-light.webp\""
+   ],
+   [
+    "\".ahero:not(.light),.phero.dk\"",
+    "\".ahero:not(.light),.phero.dk:not(.cvs-h)\""
+   ],
+   [
+    "<img src=\"/tao-process/cover-sites.webp\" alt=\"\" loading=\"lazy\">",
+    "<img src=\"https://www.taodigital.dev/img/hero-portfolio.webp\" alt=\"\" loading=\"lazy\"><iframe class=\"tl\" src=\"https://www.taodigital.dev/\" title=\"TAO website, live\" loading=\"lazy\" tabindex=\"-1\" aria-hidden=\"true\" width=\"1280\" height=\"1000\"></iframe>"
+   ],
+   [
+    "\"tao-digital-marketing\":\"tao-process\",",
+    ""
+   ],
+   [
+    "function wire(){\n bare();",
+    "/* TAO cover: the real website, live. It scales to the card, and resting on the card scrolls it down to its first section. */\nfunction tl(){var f=document.querySelector(\"iframe.tl\");if(!f||f.dataset.on)return;f.dataset.on=1;\n var im=f.parentNode,a=im.parentNode,go=function(h){try{f.contentWindow.location.replace(\"https://www.taodigital.dev/\"+h)}catch(x){}};\n var fit=function(){f.style.transform=\"scale(\"+im.clientWidth/1280+\")\"};fit();new ResizeObserver(fit).observe(im);\n f.addEventListener(\"load\",function(){f.classList.add(\"on\")});\n a.addEventListener(\"pointerenter\",function(){if(f.classList.contains(\"on\"))go(\"#what-we-do\")});\n a.addEventListener(\"pointerleave\",function(){if(f.classList.contains(\"on\"))go(\"#\")})}\nfunction wire(){\n bare();tl();"
+   ]
+  ],
+  "style.css": [
+   [
+    ".phero.tao-h.mk.cvs-h .in .ph-mark{filter:drop-shadow(0 2px 14px rgba(0,0,0,.5));",
+    ".phero.tao-h.mk.cvs-h .in{color:#2a2926}\n.phero.tao-h.mk.cvs-h .in .ph-mark{filter:brightness(0) opacity(.9);"
+   ],
+   [
+    ".phero.cvs-h .ph-sh{background:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,0) 30%,rgba(10,10,10,0) 50%,rgba(10,10,10,.7))}",
+    ".phero.tao-h.dk.cvs-h{background:#e4e1d9}\n.phero.tao-h.dk.cvs-h .ph-sh{background:none}"
+   ],
+   [
+    ".item .im .tao-l{width:22%;height:auto;filter:invert(1)}",
+    ".item .im .tl{position:absolute;left:0;top:0;width:1280px;height:1000px;max-width:none;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .6s}.item .im .tl.on{opacity:1}"
+   ]
+  ]
+ },
+ "derive": {},
+ "fetch": {
+  "camilo/hero-light.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/db0f1215e4eea42d7ded55225d43aa1fe6c4e68a/covers-deploy/camilo-hero.webp",
+   "592134e92ed7f2db15c4f79a3098cb30ea7685b0"
+  ]
+ }
+}
