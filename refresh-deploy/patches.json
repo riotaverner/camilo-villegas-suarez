@@ -1,0 +1,97 @@
+{
+ "patches": {
+  "app.js": [
+   [
+    "big:[\"\",\"Pieces\"],two:[[\"home\",\"Home\"],[\"liminal-threads\",\"Liminal Threads\"]],ph:[[\"home\",\"Home on mobile\"],[\"\",\"Pieces\"],[\"editorial\",\"Editorial\"]",
+    "big:[\"\",\"Home\"],two:[[\"pieces\",\"Pieces\"],[\"liminal-threads\",\"Liminal Threads\"]],ph:[[\"\",\"Home on mobile\"],[\"pieces\",\"Pieces\"],[\"editorial\",\"Editorial\"]"
+   ],
+   [
+    "(w.s==\"the-antidote-villa\"?3:2)",
+    "({\"the-antidote-villa\":4,\"camilo-villegas-suarez\":3}[w.s]||2)"
+   ],
+   [
+    "(pg==\"home\"?2:1)",
+    "3"
+   ],
+   [
+    "shk(u)+(ph?'-m':'')+'.webp?v=2\"",
+    "shk(u)+(ph?'-m':'')+'.webp?v=3\""
+   ],
+   [
+    "Scattered booking prompts, several of them broken, became a single Book panel with every option and contact in one place.",
+    "Scattered booking prompts, several of them broken, became one Check availability button. It sits on every page and opens the same booking page."
+   ]
+  ]
+ },
+ "derive": {},
+ "fetch": {
+  "shots/antidote-home.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/antidote-home.webp",
+   "4364a07af9786047eaae6b790975616ff604d9fb"
+  ],
+  "shots/antidote-home-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/antidote-home-m.webp",
+   "da2e3147fc6fb33c7dc713aeadc95ad7de3ba5ad"
+  ],
+  "shots/antidote-origins.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/antidote-origins.webp",
+   "80475a256a01824c18b594ffc60f46e26fdf1184"
+  ],
+  "shots/antidote-huatulco.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/antidote-huatulco.webp",
+   "0dea6bf1a6fd75031d8d9b06d83876a86aae557c"
+  ],
+  "shots/antidote-gallery-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/antidote-gallery-m.webp",
+   "0bb19d24846cc04a3ab4145ed839f974c1c3f83c"
+  ],
+  "shots/antidote-reviews-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/antidote-reviews-m.webp",
+   "d986bacf1c1dae7385ca60b4d4715672e8ca45f6"
+  ],
+  "shots/antidote-faq-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/antidote-faq-m.webp",
+   "1148d9acb84d3de2d3d75bd2a349979842fdab37"
+  ],
+  "opt/pfs-antidote.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/pfs-antidote.webp",
+   "33240ab56b44f226a7f426504339d722566a4f98"
+  ],
+  "opt/pfs-camilo.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/pfs-camilo.webp",
+   "133d7393ce11f8748dd19c1a5b3c6a1a3d631f20"
+  ],
+  "shots/camilo-villegas-suarez-vercel-app.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/camilo-villegas-suarez-vercel-app.webp",
+   "63cdd535d8960d27e66496cf28901fd79fb18a9c"
+  ],
+  "shots/camilo-villegas-suarez-vercel-app-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/camilo-villegas-suarez-vercel-app-m.webp",
+   "257f1f2e8e6a9cda5982c41f41b121a0a3c59632"
+  ],
+  "shots/camilo-villegas-suarez-vercel-app-pieces.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/camilo-villegas-suarez-vercel-app-pieces.webp",
+   "73794326f2684978b49852e416c2fd8126dece5f"
+  ],
+  "shots/camilo-villegas-suarez-vercel-app-pieces-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/camilo-villegas-suarez-vercel-app-pieces-m.webp",
+   "0e2fa6e021d35b7a147cc03cc070a187cd8673ae"
+  ],
+  "shots/camilo-villegas-suarez-vercel-app-liminal-threads.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/camilo-villegas-suarez-vercel-app-liminal-threads.webp",
+   "69f4bed6e69ac7abc9c2c6b71cbb688a027fedc7"
+  ],
+  "shots/camilo-villegas-suarez-vercel-app-editorial-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/camilo-villegas-suarez-vercel-app-editorial-m.webp",
+   "1d663b0aaba65f68c0fa6c9ab562a826027d7c1b"
+  ],
+  "shots/camilo-villegas-suarez-vercel-app-about-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/camilo-villegas-suarez-vercel-app-about-m.webp",
+   "bb6c7dca5c3520223bd6239a1109ce6fc62b49b0"
+  ],
+  "og/camilo-villegas-suarez-site.jpg": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/50aa89313f2401fa56a6c2494bf2d4a240b7bef9/refresh-deploy/camilo-villegas-suarez-site.jpg",
+   "177d49daccb3484dbe4098f42de574f9965d81b9"
+  ]
+ }
+}
