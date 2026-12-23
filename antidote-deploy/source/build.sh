@@ -1,0 +1,1 @@
+cd /home/user/ant; python3 -I edit.py >/dev/null && python3 -I js.py && cat base/assets/css/site.css css_site.css > site/assets/css/site.css && cat base/assets/css/landing.css css_landing.css > site/assets/css/landing.css && node --check site/assets/js/site.js && node --check site/assets/js/landing.js && echo built

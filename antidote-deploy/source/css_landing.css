@@ -1,0 +1,52 @@
+
+/* ===== Dec 2026 polish: controls stay visible, larger text, bigger targets ===== */
+.ln{font-size:14px}
+.ln-corner{gap:12px}
+.ln-corner button,.ln-corner a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 6px;text-transform:uppercase;font-size:12.5px}
+.ln-corner button::after,.ln-corner a::after{left:6px;right:6px;bottom:8px}
+.ln-corner.tr{top:9px;right:18px}.ln-corner.br{bottom:12px;right:18px}
+.ln-corner.bl.ln-menu-btn{display:inline-grid;align-content:center;gap:6px;width:44px;height:44px;bottom:12px;left:18px;padding:0 9px}
+.ln-lang{opacity:1}
+.ln-place,.ln-enter{font-size:12.5px;letter-spacing:.18em}
+.ln-enter{min-height:46px;display:inline-flex;align-items:center}
+.ln-links button,.ln-links a{text-transform:inherit;min-height:44px;display:inline-flex;align-items:center}
+.ln-amen h4{font-size:12px}
+.ln-num{opacity:.75}.ln-desc,.ln-booklist span,.ln-note{opacity:.82}
+.ln-booklist a,.ln-booklist .ln-copy{min-height:44px;display:inline-flex;align-items:center;font-size:12.5px}
+.ln-faq summary{min-height:48px;align-items:center}
+.ln-x,.ln-prev,.ln-next{display:flex;align-items:center;justify-content:center}
+.ln-x{width:46px;height:46px;border-radius:50%;background:rgba(11,11,10,.6);opacity:1;right:16px}
+.ln-prev,.ln-next{opacity:1;width:52px;height:52px;top:50%;bottom:auto;margin-top:-26px;border-radius:50%;background:rgba(11,11,10,.6);padding:0!important;text-align:center}
+.ln-prev{left:16px}.ln-next{right:16px}
+.ln-prev:hover,.ln-next:hover,.ln-x:hover{opacity:1;background:rgba(11,11,10,.85)}
+.ln :focus-visible{outline:2px solid #f3eee6;outline-offset:3px}
+.ln button:active,.ln a:active{opacity:.65}
+.ln-shade{background:linear-gradient(to bottom,rgba(10,10,9,.6),rgba(10,10,9,.12) 22%,rgba(10,10,9,.4) 44%,rgba(10,10,9,.4) 60%,rgba(10,10,9,.12) 80%,rgba(10,10,9,.62))}
+.ln-center::before{content:none}
+.ln-center{text-shadow:0 1px 3px rgba(10,10,9,.45),0 2px 28px rgba(10,10,9,.55)}
+/* panel text fades out before it reaches the logo and the menu button */
+.ln.panel-open::before{content:"";position:absolute;left:0;right:0;top:0;height:66px;z-index:16;pointer-events:none;background:linear-gradient(rgba(11,11,10,.97) 74%,rgba(11,11,10,0))}
+.ln.panel-open::after{background:linear-gradient(rgba(11,11,10,0),rgba(11,11,10,.97) 55%)}
+.ln.panel-photos::before,.ln.panel-photos::after{content:none}
+.ln-x,.ln-photos .ln-x{z-index:22;top:64px}
+.ln-panel{z-index:15}
+.ln.panel-photos .ln-panel.open{z-index:18}
+.ln-photos::before{height:120px;background:linear-gradient(rgba(11,11,10,.75),rgba(11,11,10,0))}
+.ln-photos::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;z-index:1;pointer-events:none;background:linear-gradient(rgba(11,11,10,0),rgba(11,11,10,.75))}
+@media (max-width:767px){
+  .ln{font-size:15px}
+  .ln-col{width:auto;margin:104px 20px 110px}
+  .ln-logo{top:22px;left:20px;width:150px}
+  .ln-corner.tr{top:9px;right:12px;gap:4px}.ln-corner.br{bottom:10px;right:12px;gap:6px}
+  .ln-corner.bl.ln-menu-btn{bottom:10px;left:11px}
+  .ln:not(.panel-open) .ln-center,.ln:not(.panel-open) .ln-logo,.ln:not(.panel-open) .ln-corner{color:#f3eee6}
+  .ln:not(.panel-open) .ln-menu-btn span{background:#f3eee6}
+  .ln:not(.panel-open) .ln-shade{background:linear-gradient(to bottom,rgba(10,10,9,.68),rgba(10,10,9,.16) 20%,rgba(10,10,9,.46) 40%,rgba(10,10,9,.46) 62%,rgba(10,10,9,.16) 80%,rgba(10,10,9,.7))}
+  .ln:not(.panel-open) .ln-center::before{content:none}
+  .ln:not(.panel-open) .ln-enter{background:rgba(10,10,9,.4);border-color:rgba(243,238,230,.8)}
+  .ln:not(.panel-open) .ln-lang{opacity:1}
+  .ln-tag{font-size:36px;text-shadow:0 1px 20px rgba(10,10,9,.5)}
+  .ln-place{letter-spacing:.1em}
+  .ln-x,.ln-photos .ln-x{top:66px;right:14px}
+}
+.ln-logo::after{content:"";position:absolute;inset:-18px -10px}
