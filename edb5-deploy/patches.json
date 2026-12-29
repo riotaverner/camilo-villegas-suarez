@@ -1,0 +1,25 @@
+{
+ "patches": {
+  "app.js": [
+   [
+    "'<img src=\"/edb/hero.jpg?v=2\" alt=\"\" loading=\"lazy\"><span class=\"cv-sh\"></span><span class=\"cv-logo edb-l\">EDB Builders</span>'",
+    "'<img src=\"/edb/cover-home.webp\" alt=\"\" loading=\"lazy\">'"
+   ],
+   [
+    "\"edb-builders\":6,\"inca-stone\":3}[w.s]",
+    "\"edb-builders\":7,\"inca-stone\":3}[w.s]"
+   ]
+  ]
+ },
+ "derive": {},
+ "fetch": {
+  "edb/cover-home.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/36104d15dd48c7a582aa7633d4d3896f60df532f/edb5-deploy/cover-home.webp",
+   "6e6b603a221f7debe0898328668ab54f5a201a95"
+  ],
+  "opt/pfs-edb.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/36104d15dd48c7a582aa7633d4d3896f60df532f/edb5-deploy/pfs-edb.webp",
+   "3e881f64f6bcec488887edfda1a51e6f52ae888d"
+  ]
+ }
+}
