@@ -9,6 +9,12 @@
     "\"edb-builders\":5,\"inca-stone\":3}[w.s]",
     "\"edb-builders\":6,\"inca-stone\":3}[w.s]"
    ]
+  ],
+  "style.css": [
+   [
+    ".item .im .edb-l{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(15px,1.7vw,24px);letter-spacing:.06em;line-height:1}",
+    "@font-face{font-family:Heros;src:url(/fonts/heros-regular.woff2) format('woff2');font-display:swap}.item .im .edb-l{font-family:Heros,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:400;font-size:clamp(20px,2.1vw,34px);letter-spacing:-.04em;line-height:1}"
+   ]
   ]
  },
  "derive": {},
@@ -48,6 +54,10 @@
   "opt/pfs-edb.webp": [
    "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/8a75932910d17b7b774aea982efac1357ca13f28/edb4-deploy/pfs-edb.webp",
    "d4788ce0ab5b566452a6091a4110c3a48049040d"
+  ],
+  "fonts/heros-regular.woff2": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/9ace174ca8c4e9313e8a5b970bf6c6186d50129d/edb4-deploy/heros-regular.woff2",
+   "54be3872d4019d3848841a0c85c97942292ac565"
   ]
  }
 }
