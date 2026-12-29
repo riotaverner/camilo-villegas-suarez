@@ -3,7 +3,7 @@
   "app.js": [
    [
     "'<img src=\"/edb/hero.jpg?v=2\" alt=\"\" loading=\"lazy\"><span class=\"cv-sh\"></span><span class=\"cv-logo edb-l\">EDB Builders</span>'",
-    "'<img src=\"/edb/cover-home.webp\" alt=\"\" loading=\"lazy\">'"
+    "'<img src=\"/edb/cover-home.webp\" alt=\"\" loading=\"lazy\" style=\"transform:none\">'"
    ],
    [
     "\"edb-builders\":6,\"inca-stone\":3}[w.s]",
