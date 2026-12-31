@@ -1,0 +1,51 @@
+{
+ "patches": {
+  "app.js": [
+   [
+    "'<img src=\"/edb/hero.jpg?v=2\" alt=\"\" loading=\"lazy\"><span class=\"cv-sh\"></span><span class=\"cv-logo edb-l\">EDB Builders</span>'",
+    "'<img src=\"/edb/cover-home.webp\" alt=\"\" loading=\"lazy\" style=\"transform:none\">'"
+   ],
+   [
+    "\"edb-builders\":6,\"inca-stone\":3}[w.s]",
+    "\"edb-builders\":7,\"inca-stone\":3}[w.s]"
+   ],
+   [
+    "(c.cls?' '+c.cls:'')+'\"><picture><img src=\"'+c.hi+'\" alt=\"\"></picture>",
+    "(c.cls?' '+c.cls:'')+(c.vid?' film':'')+'\">'+(c.vid?'<video autoplay muted loop playsinline preload=\"metadata\" poster=\"'+c.vp+'\"><source src=\"'+c.vidm+'\" type=\"video/mp4\" media=\"(max-width:767px)\"><source src=\"'+c.vid+'\" type=\"video/mp4\"></video>':'<picture><img src=\"'+c.hi+'\" alt=\"\"></picture>')+'"
+   ],
+   [
+    "\"tao-digital-marketing\":{u:\"https://www.taodigital.dev/\",hi:",
+    "\"tao-digital-marketing\":{vid:\"/tao-film/tao-film-1080.mp4\",vidm:\"/tao-film/tao-film-720.mp4\",vp:\"/tao-film/poster.webp\",u:\"https://www.taodigital.dev/\",hi:"
+   ]
+  ],
+  "style.css": [
+   [
+    ".phero.dk.plain{background:#000;color:#f3f2ee}",
+    ".phero.dk.plain{background:#000;color:#f3f2ee}.phero.film{height:auto;min-height:0;aspect-ratio:16/10;max-height:100svh;display:block;background:#000;overflow:hidden}.phero.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.phero.film .ph-sh{display:none}.phero.film .in{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
+   ]
+  ]
+ },
+ "derive": {},
+ "fetch": {
+  "edb/cover-home.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/36104d15dd48c7a582aa7633d4d3896f60df532f/edb5-deploy/cover-home.webp",
+   "6e6b603a221f7debe0898328668ab54f5a201a95"
+  ],
+  "opt/pfs-edb.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/36104d15dd48c7a582aa7633d4d3896f60df532f/edb5-deploy/pfs-edb.webp",
+   "3e881f64f6bcec488887edfda1a51e6f52ae888d"
+  ],
+  "tao-film/tao-film-1080.mp4": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/9acdfe6cd5038f6dc03ded2ec86cebab52b89da7/rt-deploy-tao-film/tao-film-1080.mp4",
+   "57483efda95711b40ac90cbd6e2e09f6b20b5929"
+  ],
+  "tao-film/tao-film-720.mp4": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/9acdfe6cd5038f6dc03ded2ec86cebab52b89da7/rt-deploy-tao-film/tao-film-720.mp4",
+   "943f44f8900c302e88376d3b4a0cc6182ba439bb"
+  ],
+  "tao-film/poster.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/9acdfe6cd5038f6dc03ded2ec86cebab52b89da7/rt-deploy-tao-film/poster.webp",
+   "62ca0cbb32dbcd6b5a12fcdc9e615c65172364b9"
+  ]
+ }
+}

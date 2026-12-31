@@ -1,4 +1,4 @@
-// Builds riotaverner.com into ./public (29 Dec 2026): the EDB Builders card shows the new site home page.
+// Builds riotaverner.com into ./public (31 Dec 2026): the TAO case study opens with the TAO brand film.
 // Copies every file in the current production deployment's manifest exactly as served, then applies patches.json.
 // Every text change must match exactly once (or the stated count) and every image must match its checksum.
 // If anything fails, the build stops and the live site stays as it was.
