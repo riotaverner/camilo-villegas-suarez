@@ -23,6 +23,20 @@
     ".phero.dk.plain{background:#000;color:#f3f2ee}",
     ".phero.dk.plain{background:#000;color:#f3f2ee}.phero.film{height:auto;min-height:0;aspect-ratio:16/10;max-height:100svh;display:block;background:#000;overflow:hidden}.phero.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.phero.film .ph-sh{display:none}.phero.film .in{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
    ]
+  ],
+  "tao-process/page.js": [
+   [
+    "style=\"max-width:46rem;margin:4.5rem auto 1rem;text-align:center\"",
+    "style=\"max-width:46rem;margin-left:auto;margin-right:auto;text-align:center\""
+   ],
+   [
+    "<h2 class=\"shead caps\">Why TAO</h2><p style=\"font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.35;margin:.8rem 0 1rem\">",
+    "<h2 class=\"shead caps\" style=\"margin-bottom:clamp(26px,2.6vw,36px)\">Why TAO</h2><p style=\"font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.35;margin:0 0 clamp(22px,2.2vw,30px)\">"
+   ],
+   [
+    "<p>TAO works as a strategic partner.",
+    "<p style=\"max-width:42rem;margin:0 auto;text-wrap:balance\">TAO works as a strategic partner."
+   ]
   ]
  },
  "derive": {},
