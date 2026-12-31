@@ -1,0 +1,65 @@
+{
+ "patches": {
+  "app.js": [
+   [
+    "shk(u)+(ph?'-m':'')+'.webp?v=7\"",
+    "shk(u)+(ph?'-m':'')+'.webp?v=8\""
+   ],
+   [
+    "\"inca-stone\":3}[w.s]||2",
+    "\"inca-stone\":4}[w.s]||2"
+   ],
+   [
+    "the products, the five colours, the lab reports and a short way to ask for a price.",
+    "what the stone is made of, the products, the four colours, the lab reports and a short way to ask for a price."
+   ],
+   [
+    "Eight product lines sit right under the opening photograph, each with its sizes and colours.",
+    "Seven standard lines come before custom work, and each one has its own page with sizes."
+   ],
+   [
+    "Strength, wet slip and heat figures link to the lab report they come from.",
+    "Strength, dry friction, salt and sun reflectance figures link to the lab report they come from."
+   ]
+  ]
+ },
+ "derive": {},
+ "fetch": {
+  "shots/inca-stone-vercel-app-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/__ASSETS__/inca3-deploy/inca-stone-vercel-app-m.webp",
+   "50a3889c44cb10b78700d24e048510af81430cf4"
+  ],
+  "shots/inca-stone-vercel-app-proof.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/__ASSETS__/inca3-deploy/inca-stone-vercel-app-proof.webp",
+   "68c45ecb7acb623d498986e202f8f52bfdbd94e7"
+  ],
+  "shots/inca-stone-vercel-app-quote-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/__ASSETS__/inca3-deploy/inca-stone-vercel-app-quote-m.webp",
+   "e6aa050977dfd5e676f838a814708e556afc70f4"
+  ],
+  "shots/inca-stone-vercel-app-specimens-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/__ASSETS__/inca3-deploy/inca-stone-vercel-app-specimens-m.webp",
+   "23cd43896b6edfe2388f54158c7042771782811b"
+  ],
+  "shots/inca-stone-vercel-app-stone-pool-coping-m.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/__ASSETS__/inca3-deploy/inca-stone-vercel-app-stone-pool-coping-m.webp",
+   "ce437d66cebbe3bcc0dd25c8657191dc491d63e9"
+  ],
+  "shots/inca-stone-vercel-app-stone.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/__ASSETS__/inca3-deploy/inca-stone-vercel-app-stone.webp",
+   "b9d5f95797a0deb7ec4af2cede0bf6f5327466e4"
+  ],
+  "shots/inca-stone-vercel-app.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/__ASSETS__/inca3-deploy/inca-stone-vercel-app.webp",
+   "5721a5a13ebbd7ead85d2e36863271c5fb24b111"
+  ],
+  "og/inca-stone-site.jpg": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/__ASSETS__/inca3-deploy/og-inca.jpg",
+   "dd744defae2935148c2f488f8b3ee51bbe7ff4b4"
+  ],
+  "opt/pfs-inca.webp": [
+   "https://raw.githubusercontent.com/riotaverner/camilo-villegas-suarez/__ASSETS__/inca3-deploy/pfs-inca.webp",
+   "52ec272391df11cc562f97ee54944c5805ef61e9"
+  ]
+ }
+}
